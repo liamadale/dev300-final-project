@@ -4,9 +4,11 @@ import '../styles/global.css';
 interface Props {
   title: string;
   description?: string;
+  /** Widen the main column to make room for a side navigation. */
+  wide?: boolean;
 }
 
-const { title, description = 'Why qualified students struggle to land a first cybersecurity job in a field that says it needs them.' } = Astro.props;
+const { title, wide = false, description ='Why qualified students struggle to land a first cybersecurity job in a field that says it needs them.' } = Astro.props;
 const siteTitle = 'The Entry-Level Cybersecurity Paradox';
 const pageTitle = title === siteTitle ? title : `${title} | ${siteTitle}`;
 
@@ -51,7 +53,7 @@ const current = Astro.url.pathname.replace(/\/?$/, '/');
       </div>
     </header>
 
-    <main>
+    <main class={wide ? 'wide' : undefined}>
       <slot />
     </main>
 

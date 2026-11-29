@@ -1,28 +1,96 @@
 ---
 // Layout for the Markdown pages in src/pages/.
 // Frontmatter fields: title (required), subtitle, kicker, authors, date.
+// Set `toc: true` to show a side navigation built from the page's ## and ### headings.
 import Base from './Base.astro';
 
-const { frontmatter } = Astro.props;
-const { title, subtitle, kicker, authors, date } = frontmatter;
+const { frontmatter, headings = [] } = Astro.props;
+const { title, subtitle, kicker, authors, date, toc } = frontmatter;
+const tocItems = toc
+  ? (headings as { depth: number; slug: string; text: string }[]).filter((h) => h.depth === 2 || h.depth === 3)
+  : [];
+const hasToc = tocItems.length > 0;
 ---
 
-<Base title={title} description={subtitle}>
-  <article>
-    <header class="page-head">
-      {kicker && <p class="kicker">{kicker}</p>}
-      <h1>{title}</h1>
-      {subtitle && <p class="subtitle">{subtitle}</p>}
-      {(authors || date) && (
-        <p class="meta">
-          {authors && <span>{authors.join(' & ')}</span>}
-          {authors && date && <span> · </span>}
-          {date && <span>{date}</span>}
-        </p>
-      )}
-    </header>
-    <div class="prose">
-      <slot />
-    </div>
-  </article>
+<Base title={title} description={subtitle} wide={hasToc}>
+  <div class={hasToc ? 'with-toc' : undefined}>
+    {hasToc && (
+      <aside class="toc-wrap">
+        <details class="toc" open>
+          <summary>contents</summary>
+          <nav aria-label="On this page">
+            <ul>
+              {tocItems.map((h) => (
+                <li class={`depth-${h.depth}`}>
+                  <a href={`#${h.slug}`}>{h.text}</a>
+                </li>
+              ))}
+            </ul>
+          </nav>
+        </details>
+      </aside>
+    )}
+    <article>
+      <header class="page-head">
+        {kicker && <p class="kicker">{kicker}</p>}
+        <h1>{title}</h1>
+        {subtitle && <p class="subtitle">{subtitle}</p>}
+        {(authors || date) && (
+          <p class="meta">
+            {authors && <span>{authors.join(' & ')}</span>}
+            {authors && date && <span> · </span>}
+            {date && <span>{date}</span>}
+          </p>
+        )}
+      </header>
+      <div class="prose">
+        <slot />
+      </div>
+    </article>
+  </div>
 </Base>
+
+{hasToc && (
+  <script>
+    // Highlight the side-nav link for the section currently on screen.
+    const links = new Map<string, HTMLAnchorElement>();
+    document.querySelectorAll<HTMLAnchorElement>('.toc a[href^="#"]').forEach((a) => {
+      links.set(decodeURIComponent(a.hash.slice(1)), a);
+    });
+    const targets = [...links.keys()]
+      .map((id) => document.getElementById(id))
+      .filter((el): el is HTMLElement => el !== null);
+
+    const setActive = () => {
+      // The active section is the last heading that has scrolled past the top of the screen.
+      const offset = 120;
+      let current = targets[0];
+      for (const el of targets) {
+        if (el.getBoundingClientRect().top - offset <= 0) current = el;
+        else break;
+      }
+      links.forEach((a) => a.removeAttribute('aria-current'));
+      if (current) links.get(current.id)?.setAttribute('aria-current', 'location');
+    };
+
+    let ticking = false;
+    window.addEventListener(
+      'scroll',
+      () => {
+        if (ticking) return;
+        ticking = true;
+        requestAnimationFrame(() => {
+          setActive();
+          ticking = false;
+        });
+      },
+      { passive: true },
+    );
+    setActive();
+
+    // On small screens the contents box sits above the paper, so start it collapsed.
+    if (window.matchMedia('(max-width: 63.99rem)').matches) {
+      document.querySelector('details.toc')?.removeAttribute('open');
+    }
+  </script>
+)}
