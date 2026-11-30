@@ -35,6 +35,8 @@
   color: #3ddc97;
 }
 .reveal .sources { font-size: 0.6em; text-align: left; }
+.reveal .compact { font-size: 0.7em; }
+.reveal .compact li { margin-bottom: 0.4em; }
 .reveal .progress { color: #3ddc97; }
 .reveal .slide-number { background: transparent; color: #8797a8; font-family: var(--r-heading-font); }
 .back {
