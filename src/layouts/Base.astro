@@ -16,9 +16,9 @@ const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
 const nav = [
   { href: '', label: 'home' },
   { href: 'paper/', label: 'paper' },
+  { href: 'interviews/', label: 'interviews' },
   { href: 'slides/', label: 'slides' },
   { href: 'video/', label: 'video' },
-  { href: 'pathways/', label: 'pathways' },
   { href: 'sources/', label: 'sources' },
 ];
 const current = Astro.url.pathname.replace(/\/?$/, '/');
@@ -34,7 +34,7 @@ const current = Astro.url.pathname.replace(/\/?$/, '/');
     <title>{pageTitle}</title>
   </head>
   <body>
-    <div class="banner" role="note">Unclassified // DEV300 Final Project // Bellevue College</div>
+    <div class="banner" role="note">DEV300 Final Project // Bellevue College</div>
     <header class="site-header">
       <div class="inner">
         <a class="brand" href={base}><span class="prompt">&gt;</span> entry-level_paradox<span class="cursor" aria-hidden="true"></span></a>
@@ -92,6 +92,86 @@ const current = Astro.url.pathname.replace(/\/?$/, '/');
           },
         });
         await mermaid.run({ nodes: blocks });
+      }
+    </script>
+
+    <script>
+      // Home page TL;DR tiles (see "Home page TL;DR tiles" in global.css).
+      // - Scroll entrance: each group's tiles turn in and its numbers count up. Skipped when the
+      //   visitor's system asks for reduced motion (e.g. Windows "Animation effects" off).
+      // - Hover: tiles tilt toward the pointer, and hovering a tile replays its count-up and
+      //   bar fills. These only run when the visitor asks for them, so they always work.
+      const metro = document.querySelector<HTMLElement>('[data-animate]');
+      if (metro) {
+        const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        const running = new WeakSet<HTMLElement>();
+
+        const countUp = (el: HTMLElement) => {
+          if (running.has(el)) return;
+          running.add(el);
+          const target = Number(el.dataset.count);
+          const decimals = Number(el.dataset.decimals ?? 0);
+          const duration = 1200;
+          const start = performance.now();
+          const tick = (now: number) => {
+            const t = Math.min((now - start) / duration, 1);
+            el.textContent = (target * (1 - Math.pow(1 - t, 3))).toFixed(decimals);
+            if (t < 1) requestAnimationFrame(tick);
+            else running.delete(el);
+          };
+          el.textContent = (0).toFixed(decimals);
+          requestAnimationFrame(tick);
+        };
+
+        // Replay a tile's animations: snap its bars to empty for one frame, then let them grow.
+        const replay = (tile: HTMLElement) => {
+          tile.classList.add('replay');
+          void tile.offsetWidth;
+          tile.classList.remove('replay');
+          tile.querySelectorAll<HTMLElement>('[data-count]').forEach(countUp);
+        };
+
+        const tiles = [...metro.querySelectorAll<HTMLElement>('.tile')];
+        metro.querySelectorAll('.tiles').forEach((group) => {
+          group.querySelectorAll<HTMLElement>(':scope > .tile').forEach((tile, i) => tile.style.setProperty('--i', String(i)));
+        });
+
+        for (const tile of tiles) {
+          const body = tile.querySelector<HTMLElement>('.tile-body')!;
+          tile.addEventListener('pointerenter', (e) => {
+            if (e.pointerType === 'mouse') replay(tile);
+          });
+          // Metro "tilt": the tile leans away from wherever the pointer presses on it.
+          tile.addEventListener('pointermove', (e) => {
+            if (e.pointerType !== 'mouse') return;
+            const r = body.getBoundingClientRect();
+            const x = (e.clientX - r.left) / r.width - 0.5;
+            const y = (e.clientY - r.top) / r.height - 0.5;
+            const strength = Math.max(2, 9 - r.width / 90); // big tiles tilt less
+            body.style.setProperty('--ry', `${(x * strength).toFixed(2)}deg`);
+            body.style.setProperty('--rx', `${(-y * strength).toFixed(2)}deg`);
+          });
+          tile.addEventListener('pointerleave', () => {
+            body.style.removeProperty('--rx');
+            body.style.removeProperty('--ry');
+          });
+        }
+
+        if (!reduceMotion) {
+          document.documentElement.classList.add('js-anim');
+          const observer = new IntersectionObserver(
+            (entries) => {
+              for (const entry of entries) {
+                if (!entry.isIntersecting) continue;
+                entry.target.classList.add('is-in');
+                entry.target.querySelectorAll<HTMLElement>('[data-count]').forEach(countUp);
+                observer.unobserve(entry.target);
+              }
+            },
+            { threshold: 0.2 },
+          );
+          metro.querySelectorAll('.metro-group').forEach((group) => observer.observe(group));
+        }
       }
     </script>
   </body>

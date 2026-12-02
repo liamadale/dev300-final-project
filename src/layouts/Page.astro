@@ -3,6 +3,28 @@
 // Frontmatter fields: title (required), subtitle, kicker, authors, date.
 // Set `toc: true` to show a side navigation built from the page's ## and ### headings.
 import Base from './Base.astro';
+import {
+  faBook, faBriefcase, faCodeBranch, faEye, faFlask, faLightbulb, faListCheck,
+  faMagnifyingGlass, faScaleBalanced, faTriangleExclamation, faUserGraduate,
+  type IconDefinition,
+} from '@fortawesome/free-solid-svg-icons';
+
+// Font Awesome icons for ## entries in the side navigation, matched by the start of the
+// heading's slug. Headings with no match fall back to the `//` marker.
+const tocIcons: [string, IconDefinition][] = [
+  ['problem-statement', faTriangleExclamation],
+  ['methods', faFlask],
+  ['root-cause', faMagnifyingGlass],
+  ['divergent', faCodeBranch],
+  ['convergent', faScaleBalanced],
+  ['bias', faEye],
+  ['findings', faLightbulb],
+  ['references', faBook],
+  ['interviews-with-post-college', faUserGraduate],
+  ['interviews-with-employers', faBriefcase],
+  ['how-we-used', faListCheck],
+];
+const iconFor = (slug: string) => tocIcons.find(([prefix]) => slug.startsWith(prefix))?.[1];
 
 const { frontmatter, headings = [] } = Astro.props;
 const { title, subtitle, kicker, authors, date, toc } = frontmatter;
@@ -20,11 +42,22 @@ const hasToc = tocItems.length > 0;
           <summary>contents</summary>
           <nav aria-label="On this page">
             <ul>
-              {tocItems.map((h) => (
-                <li class={`depth-${h.depth}`}>
-                  <a href={`#${h.slug}`}>{h.text}</a>
-                </li>
-              ))}
+              {tocItems.map((h) => {
+                const icon = h.depth === 2 ? iconFor(h.slug) : undefined;
+                const [w, hgt, , , path] = icon?.icon ?? [];
+                return (
+                  <li class={`depth-${h.depth}`}>
+                    <a href={`#${h.slug}`} class={icon ? 'has-icon' : undefined}>
+                      {icon && (
+                        <svg class="toc-icon" viewBox={`0 0 ${w} ${hgt}`} aria-hidden="true">
+                          <path fill="currentColor" d={Array.isArray(path) ? path.join(' ') : path} />
+                        </svg>
+                      )}
+                      {h.text}
+                    </a>
+                  </li>
+                );
+              })}
             </ul>
           </nav>
         </details>

@@ -87,42 +87,13 @@ on the [Sources](/sources/) page.
 
 ### Interviews with Bellevue College graduates
 
-![Black-and-white photo of two people talking at a table with laptops open.](../assets/photo-interview.jpg)
-
-_Our interviews added first-hand experience that published surveys can't capture. Photo:
-Unsplash._
-
 Surveys tell us what is happening across the industry, but not what happens to graduates of our
-own program. To fill that gap, we collected our own first-hand data by interviewing graduates of
-the Bellevue College cybersecurity program, whether they had moved into security, were still
-looking, or had gone a different direction.
-
-- **Who we talked to:** _[number] graduates, who finished the program between [years]. [How many]
-  now work in security, [how many] in IT, and [how many] are still looking or work outside the
-  field._
-- **How we found them:** _[e.g. LinkedIn, instructors, the program's alumni network, personal
-  contacts]._
-- **How the interviews ran:** _[format, e.g. video call or in person], about [length] minutes each,
-  between [dates]._
-
-We asked every graduate the same five questions so their answers could be compared:
-
-1. **Starting point:** What IT or work experience did you have before or during the program, and
-   what security role were you aiming for?
-2. **Career path:** What has your path looked like since graduating, and what has the job search
-   been like?
-3. **What helped:** Which helped most: your degree, certifications, internships, projects, or
-   people you knew? Did certifications make a noticeable difference?
-4. **Entry-level postings:** Did you ever feel underqualified for roles labeled entry-level? What
-   were those postings actually asking for?
-5. **Preparation and advice:** How well did the program prepare you for the work and the
-   interviews, and what advice would you give a current student?
-
-**How we used the interviews.** Their answers did two jobs in our analysis. First, they let us
-check whether the survey findings, such as entry-level postings that ask for years of experience,
-matched what our graduates actually ran into. Second, they fed into the "track record" criterion in
-the decision matrix, alongside the national survey data: a pathway scored higher when more of the
-graduates we interviewed said it helped them get hired.
+own program. To fill that gap, we interviewed graduates of the Bellevue College cybersecurity
+program, asking each the same five questions about their starting point, career path, what helped
+them get hired, and how well the program prepared them. Their answers let us check the survey
+findings against real experience and fed into the "track record" criterion in the decision matrix.
+Who we talked to, the full question list, and how we used the answers are on the
+[Interviews](/interviews/) page.
 
 ## Root-cause analysis
 
@@ -240,6 +211,8 @@ These are the options closest to hand for our classmates, so we list them first.
 
 ## Convergent thinking: decision matrix
 
+### The matrix
+
 Each pathway is scored 1–5 on each criterion (5 is best). The weighted score is the sum of
 score × weight.
 
@@ -257,12 +230,16 @@ score × weight.
 
 _The highest possible score is 50._
 
-**Weights.** Accessibility and track record each get a weight of 3, because our audience is
+### Weights
+
+Accessibility and track record each get a weight of 3, because our audience is
 community college students. A pathway only helps them if they can actually get into it and if it
 actually leads to jobs. Cost and time each get a weight of 2. They matter, but a student can save
 up or wait longer, while a pathway that is closed to them or rarely works can't be fixed by effort.
 
-**How we scored.** _Cost_ is scored high when the pathway is free or pays the student (help desk
+### How we scored
+
+_Cost_ is scored high when the pathway is free or pays the student (help desk
 jobs, apprenticeships, internships). _Time_ is scored high when it can lead to a security role
 within months, not years. _Accessibility_ is scored high when a student without a bachelor's degree
 or experience can start it today. _Track record_ comes mainly from ISC2's 2025 workforce study, in
@@ -273,7 +250,9 @@ PISCES has no national data, so its track record score of 3 is a placeholder unt
 the graduates who took part in it. _[Adjust track record scores once interview answers are
 tallied.]_
 
-**Results.** Help desk and other IT roles came out clearly on top (46). They pay, they are open to
+### Results
+
+Help desk and other IT roles came out clearly on top (46). They pay, they are open to
 beginners, and they are the most common way professionals entered the field. Bellevue College's
 PISCES program came second (40). It costs nothing, every cybersecurity major can join it while
 still in school, and it gives real SOC experience within months. It lost a point on cost only
@@ -293,13 +272,23 @@ Screenshot: BSides Seattle 2026._
 
 ## Bias check
 
-_[Our interviewees mostly broke into the field successfully. Discuss survivorship bias and any
-other Module 02 biases, and how they limit our conclusions.]_
+### Survivorship bias
+
+_[Our interviewees mostly broke into the field successfully. Discuss how hearing mainly from people
+who made it skews what looks like it works.]_
+
+### Other biases
+
+_[Discuss any other Module 02 biases that apply, e.g. in who we found to interview, which sources
+we chose, or how we scored the matrix.]_
+
+### How these limit our conclusions
+
+_[Explain what the biases above mean for the decision matrix and our recommendations.]_
 
 ## Findings and recommendations
 
-_[Summarize the root causes and the recommended pathways. Link to the [Pathways](/pathways/)
-page.]_
+_[Summarize the root causes and the recommended pathways.]_
 
 ### Solutions
 
@@ -323,5 +312,8 @@ page.]_
    _(Access, AI shift, Screening)_
 
 ## References
+
+The sources cited in this paper are listed below. For every source we used across the project,
+see the [Sources](/sources/) page.
 
 [^ref]
