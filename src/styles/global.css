@@ -420,7 +420,7 @@ main.wide { max-width: 72rem; }
 }
 
 /* Citations and reference list (rehype-citation) */
-.prose a[href^='#bib-'] { color: var(--accent-2); text-decoration: none; }
+.prose a[href*='#bib-'] { color: var(--accent-2); text-decoration: none; }
 .references, .csl-bib-body {
   margin-top: 1rem;
   font-size: 0.92rem;
@@ -430,6 +430,34 @@ main.wide { max-width: 72rem; }
   text-indent: -2rem;
   margin-bottom: 0.9rem;
   overflow-wrap: anywhere;
+  position: relative;
+  isolation: isolate;          /* keeps the highlight behind the text, not behind the page */
+  scroll-margin-top: 6rem;     /* clear the sticky header */
+}
+
+/* Arriving from an in-text citation (/sources/#bib-key): the entry's highlight wipes in from
+   the left, Metro style, flashes, then settles to a faint marker with a green bar. */
+.csl-entry:target::before {
+  content: '';
+  position: absolute;
+  inset: -0.35rem -0.75rem;
+  z-index: -1;
+  border-left: 3px solid var(--accent);
+  border-radius: 2px;
+  background: var(--accent-dim);
+  animation:
+    cite-wipe 0.55s cubic-bezier(0.1, 0.9, 0.2, 1) 0.15s both,
+    cite-settle 1.6s ease-out 0.9s both;
+}
+.csl-entry:target { animation: cite-text 1.8s ease-out 0.15s both; }
+@keyframes cite-wipe { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
+@keyframes cite-settle {
+  from { background-color: #3ddc9740; }
+  to   { background-color: #3ddc970d; }
+}
+@keyframes cite-text { 0%, 40% { color: #fff; } 100% { color: var(--text); } }
+@media (prefers-reduced-motion: reduce) {
+  .csl-entry:target, .csl-entry:target::before { animation: none; }
 }
 
 /* ---------- Footer ---------- */
@@ -533,7 +561,7 @@ main.wide { max-width: 72rem; }
 .tile-dark .tile-body { outline: 1px solid var(--border); outline-offset: -1px; }
 
 .prose .tile strong { color: inherit; }
-.prose .tile a[href^='#bib-'] { color: inherit; text-decoration: underline; text-decoration-thickness: 1px; }
+.prose .tile a[href*='#bib-'] { color: inherit; text-decoration: underline; text-decoration-thickness: 1px; }
 
 .tile-num {
   font: 300 clamp(2.6rem, 8vw, 3.6rem)/1 var(--font-sans);
