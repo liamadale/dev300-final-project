@@ -60,9 +60,11 @@ through it, can help us and our classmates plan the next few years:
 We used four methods from the course, in order, so that each step builds on the one before it.
 Together they move from **Problem → Idea Generation → Analysis → Decision → Reflection**.
 
-1. **Root-cause analysis (Problem).** After writing the problem statement, we used a fishbone
-   diagram to sort the possible causes into six categories: AI shift, Screening, Demand data,
-   Access, Funding, and Requirements. We then ran a 5 Whys chain to follow the main cause down to
+1. **Root-cause analysis (Problem).** After writing the problem statement, we each drew a fishbone
+   diagram to sort the possible causes into six categories. Liam's used AI shift, Screening,
+   Demand data, Access, Funding, and Requirements; Michelle's used employer hiring practices,
+   mentorship and training, tech and AI disruption, macroeconomic conditions, labor market
+   dynamics, and professional access. The category tags in the 5 Whys below follow Liam's. We then ran a 5 Whys chain to follow the main cause down to
    its root, backing each answer with survey data. This step makes sure we are solving the real
    problem and not just a symptom of it.
 2. **Divergent thinking (Idea Generation).** Next we brainstormed every pathway into the field we
@@ -99,9 +101,18 @@ Who we talked to, the full question list, and how we used the answers are on the
 
 ### Fishbone diagram
 
-![Fishbone diagram with six cause categories (AI shift, Screening, Demand data, Access, Funding, Requirements) leading to the problem: qualified students and new grads can't land a first cybersecurity job.](../assets/fishbone-diagram.png)
+<div class="side-by-side">
 
-_Contributing causes of the entry-level paradox, grouped into six categories._
+![Liam's fishbone diagram with six cause categories (AI shift, Screening, Demand data, Access, Funding, Requirements) leading to the problem: qualified students and new grads can't land a first cybersecurity job.](../assets/fishbone-diagram.png)
+**Liam's**
+
+![Michelle's fishbone diagram with six cause categories (Employer Hiring Practices, Mentorship and Training Deficit, Tech and AI Disruption, Macroeconomic Conditions, Labor Market Dynamics, Professional Access and Verification) leading to the problem: despite reported talent shortages, new grads can't break in, and entry-level staff are just 5% of the workforce.](../assets/fishbone-diagram-michelle.png)
+**Michelle's**
+
+</div>
+
+_Contributing causes of the entry-level paradox, each sorted into six categories. Figures in
+Michelle's diagram are from ISC2's 2025 workforce study_ [@isc2_workforce_2025].
 
 ### 5 Whys
 

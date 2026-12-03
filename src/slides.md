@@ -6,7 +6,8 @@ Presentation slides (reveal.js).
 - Year letters (2024a, 2025b) match the paper's reference list. Update both together.
 - Shortcodes, replaced in src/pages/slides.astro (see the comment there):
     colon, fa-NAME, colon       a Font Awesome solid icon, e.g. fa-user-graduate
-    fishbone in double braces   URL of src/assets/fishbone-diagram.png
+    fishbone in double braces   URL of src/assets/fishbone-diagram.png (Liam's)
+    fishbone-michelle in double braces   URL of src/assets/fishbone-diagram-michelle.png
     reflection-art in braces    the artwork in src/assets/reflection-art.svg
 - Raw HTML blocks must not contain blank lines, or Markdown will split them.
 - Each slide's .step line names where it sits in Problem → Idea Generation → Analysis → Decision → Reflection.
@@ -17,6 +18,8 @@ Presentation slides (reveal.js).
 # The Entry-Level Cybersecurity Paradox
 
 Liam Dale & Michelle Stonecastle
+
+<p class="ai-credit">AI assistance: Anthropic, Claude Opus 5.5 · Google, Gemini 4 Neon</p>
 
 Note:
 Both of us introduce ourselves here.
@@ -64,7 +67,10 @@ Four methods from the course, in order, each building on the one before: root-ca
 
 ## Fishbone diagram
 
-<img class="fishbone" src="{{fishbone}}" alt="Fishbone diagram with six cause categories (AI shift, Screening, Demand data, Access, Funding, Requirements) leading to the problem: qualified students and new grads can't land a first cybersecurity job.">
+<div class="fishbones">
+<figure><img class="fishbone" src="{{fishbone}}" alt="Liam's fishbone diagram with six cause categories (AI shift, Screening, Demand data, Access, Funding, Requirements) leading to the problem: qualified students and new grads can't land a first cybersecurity job."><figcaption>Liam's</figcaption></figure>
+<figure><img class="fishbone" src="{{fishbone-michelle}}" alt="Michelle's fishbone diagram with six cause categories (Employer Hiring Practices, Mentorship and Training Deficit, Tech and AI Disruption, Macroeconomic Conditions, Labor Market Dynamics, Professional Access and Verification) leading to the problem: despite reported talent shortages, new grads can't break in, and entry-level staff are just 5% of the workforce."><figcaption>Michelle's</figcaption></figure>
+</div>
 
 Note:
 We sorted the possible causes into six categories. CISSP and CISA both require about five years of experience, so they are out of reach for beginners (ISC2, 2025a). The 5 Whys on the next slide follows the main cause down to its root.

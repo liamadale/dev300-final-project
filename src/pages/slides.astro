@@ -3,6 +3,7 @@
 import slidesSource from '../slides.md?raw';
 import * as faIcons from '@fortawesome/free-solid-svg-icons';
 import fishbone from '../assets/fishbone-diagram.png';
+import fishboneMichelle from '../assets/fishbone-diagram-michelle.png';
 import reflectionArt from '../assets/reflection-art.svg?raw';
 import '@fontsource/ibm-plex-sans/400.css';
 import '@fontsource/ibm-plex-sans/400-italic.css';
@@ -15,7 +16,8 @@ const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
 /**
  * Shortcodes in slides.md, swapped out at build time:
  * - :fa-name:  a Font Awesome solid icon, e.g. :fa-user-graduate: (names as on fontawesome.com)
- * - {{fishbone}}  URL of the fishbone diagram image
+ * - {{fishbone}}  URL of Liam's fishbone diagram image
+ * - {{fishbone-michelle}}  URL of Michelle's fishbone diagram image
  * - {{reflection-art}}  the SVG artwork from src/assets/reflection-art.svg
  */
 const faSvg = (name: string) => {
@@ -30,6 +32,7 @@ const faSvg = (name: string) => {
 const slidesMarkdown = slidesSource
   .replace(/:fa-([a-z0-9-]+):/g, (_, name: string) => faSvg(name))
   .replace(/\{\{fishbone\}\}/g, fishbone.src)
+  .replace(/\{\{fishbone-michelle\}\}/g, fishboneMichelle.src)
   // One line, so Markdown keeps it as a single raw HTML block.
   .replace(/\{\{reflection-art\}\}/g, reflectionArt.replace(/<\?xml[^>]*>/, '').replace(/\s*\n\s*/g, ' ').trim());
 ---
@@ -60,6 +63,7 @@ const slidesMarkdown = slidesSource
       import 'reveal.js/reveal.css';
       import 'reveal.js/theme/black.css';
       import '../styles/slides.css';
+      import { lightbox } from '../scripts/lightbox';
 
       const deck = new Reveal({
         hash: true,
@@ -90,7 +94,11 @@ const slidesMarkdown = slidesSource
         });
       };
 
-      deck.initialize().then(() => countUp(deck.getCurrentSlide()));
+      deck.initialize().then(() => {
+        countUp(deck.getCurrentSlide());
+        // Fishbone diagrams open full screen when clicked (the markdown slides exist only after init).
+        lightbox('.reveal img.fishbone');
+      });
       deck.on('slidechanged', (e: any) => countUp(e.currentSlide));
     </script>
 
