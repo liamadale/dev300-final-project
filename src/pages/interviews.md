@@ -17,8 +17,9 @@ _Our interviews added first-hand experience that published surveys can't capture
 Unsplash._
 
 Surveys tell us what is happening across the industry, but not what happens to graduates of our
-own program or what local employers actually look for. To fill that gap, we interviewed graduates
-of the Bellevue College cybersecurity program and people who hire for security roles. The notes
+own program or what local employers and insiders actually experience. To fill that gap, we are
+combining interviews with graduates of the Bellevue College cybersecurity program and conversations
+with employers, managers, and industry insiders across tech and municipal government. The notes
 below are redacted: names, employers, and other identifying details have been removed.
 
 ## Interviews with post-college graduates
@@ -59,32 +60,110 @@ _[Short redacted background, e.g. "Graduated 2024, now works as a SOC analyst."]
 4. **Entry-level postings:** _[...]_
 5. **Preparation and advice:** _[...]_
 
-## Interviews with employers
+## Interviews with employers and industry insiders
 
-We also talked to people who hire for security roles, to hear the other side of the entry-level
-gap.
+We also talked to people on the employer and operational side of tech and public-sector teams to
+hear why openings stay unfilled or disappear from public job boards.
 
-- **Who we talked to:** _[number] hiring managers or recruiters, at [kinds of organizations, e.g.
-  a local government agency, a mid-size tech company, an MSSP]._
-- **How we found them:** _[...]_
-- **How the interviews ran:** _[format], about [length] minutes each, between [dates]._
+- **Who we talked to:** 5 contacts across a small tech-services business, two merged large
+  enterprise tech companies, a Washington municipal government department, and an enterprise
+  mortgage company.
+- **How we found them:** Direct professional and personal contacts.
+- **How the interviews ran:** Informal one-on-one conversations during Fall 2026, lasting roughly
+  30 to 60 minutes each.
 
-### Employer #1
+### Employer #1 (Small tech-services vendor)
 
-_[Short redacted background, e.g. "Security manager at a mid-size company, hires 2–3 analysts a
-year."]_
+Event manager, administrator, and trainer at a small business (roughly 10 to 15 employees) that
+builds event pages, badging, and logistics for several top-10 global technology clients.
 
-#### Questions we asked
+#### What we asked about
 
-1. _[Question]_
-2. _[Question]_
-3. _[Question]_
+1. Why did your company stop posting open roles on public job boards?
+2. What happened when you did list jobs online?
+3. What security or staffing constraints keep you from hiring publicly?
 
-#### Answers we received
+#### What they told us
 
-1. _[...]_
-2. _[...]_
-3. _[...]_
+1. **Public job boards broke down:** They stopped posting openings publicly and moved strictly to
+   word-of-mouth referrals.
+2. **Flood of ~2,000 applications in 48 hours:** Public listings drew roughly two thousand
+   applicants in two days, driven by automated bots and non-local or out-of-country applicants who
+   did not meet basic language, location, or work-authorization requirements.
+3. **Vetting burden and client-access risk:** With only 10 to 15 employees and no dedicated
+   screening staff, sorting through thousands of noisy resumes burned too much time. Because new
+   hires get direct access to major tech clients' programs and applications, the team also feared
+   bad-actor or intelligence infiltration and could not risk an unvetted hire.
+
+### Insider #2 (Large tech company manager)
+
+Former event and marketing manager at a large technology company supporting major enterprise tech
+clients; recently laid off during an outsourcing transition.
+
+#### Key takeaways
+
+1. **Hiring freezes alongside open postings:** Teams were visibly understaffed and needed two to
+   three more people to operate smoothly, yet the company held a constant hiring and raise freeze.
+   Open applications stayed up, but roles were rarely filled externally unless someone moved
+   internally or an essential role opened.
+2. **Outsourcing and lost local relationships:** The company replaced the local role with an
+   overseas third-party provider and required the outgoing manager to train the outsourced team
+   through the end of their contract. Established local vendors pulled back because they did not
+   want to work with the outsourced replacements.
+
+### Insider #3 (Merged partner tech company lead)
+
+Event planner lead and manager at a large technology company merged with Insider #2's organization.
+
+#### Key takeaways
+
+1. **Chronic understaffing and 50-hour weeks:** Staff regularly worked up to 50 hours per week
+   because open jobs stayed unfilled, leading to exhaustion and frequent sick callouts.
+2. **Staff leaving:** Seeing no room to grow and no relief in staffing, the lead planned to leave
+   the role altogether.
+
+### Insider #4 (Washington municipal government employee)
+
+Public-sector employee on a team handling sensitive citizen data and municipal projects for a city
+in Washington.
+
+#### Key takeaways
+
+1. **Short-staffed with zero training capacity:** The team runs on legacy systems with overdue
+   security improvements and often pulls 50 to 60 hours per week. They explicitly lack the staff
+   time required to train new hires.
+2. **Mixed rules on AI:** Leadership wants staff to use AI to cover the workload, yet blocks
+   commercial AI over sensitive personal and government data concerns without providing a local,
+   approved, secure AI environment.
+
+### Insider #5 (Enterprise mortgage security perspective)
+
+Former employee at a major mortgage company commenting on security leadership risk.
+
+#### Key takeaway
+
+1. **Getting blamed without backing:** Senior security leads, including Chief Technology Officers
+   (CTOs) and Chief Information Security Officers (CISOs), are often the first blamed after an
+   incident, even when company leadership ignored their earlier warnings and budget requests.
+   Staying second in command was described as safer than holding top accountability without real
+   backing.
+
+## Informal practitioner and peer observations
+
+Alongside our direct conversations, we documented recurring patterns from fellow students and
+working tech practitioners.
+
+1. **Automated rejections with no feedback and background-check traps (fellow Bellevue College student):**
+   After moving to the U.S. in 2022, one classmate experienced applications vanishing into silence
+   or receiving automated rejections within hours with no feedback, and watched a close contact lose
+   more than a year of job opportunities because a dismissed charge kept appearing in background
+   checks without explanation.
+2. **Lack of training capacity across teams:** Practitioners consistently noted that companies say
+   they need more tech and cybersecurity staff, yet lack either the time or the teaching skills to
+   onboard beginners.
+3. **Avoiding underfunded security roles:** Several workers reported steering clear of internal
+   security roles when leadership refuses to fund basic controls, unwilling to tie their reputation
+   to predictable failures.
 
 ## How we used the interviews
 
