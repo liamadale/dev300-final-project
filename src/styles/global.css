@@ -8,17 +8,19 @@
 /* ---------- Theme tokens ---------- */
 :root {
   color-scheme: dark;
-  --bg: #0a0e13;
-  --surface: #10161e;
-  --surface-2: #151d27;
+  --bg: #06090d;
+  --surface: #0e141b;
+  --surface-2: #131a23;
   --border: #213040;
-  --text: #d5dde6;
-  --muted: #8797a8;
+  --text: #eaf0f5;          /* 17:1 on --bg */
+  --muted: #a9b6c4;         /* 9.7:1 on --bg */
   --accent: #3ddc97;        /* terminal green */
   --accent-dim: #3ddc9726;
   --accent-2: #5cc8f0;      /* link cyan */
   --warn: #f2b84b;
-  --grid: #3ddc970a;
+  --grid: #3ddc9712;        /* a little brighter than before, since the mask fades it out */
+  --glow-1: #3ddc9714;      /* top-left corner glow (green) */
+  --glow-2: #5cc8f012;      /* bottom-right corner glow (cyan) */
 
   --font-sans: 'IBM Plex Sans', system-ui, sans-serif;
   --font-mono: 'IBM Plex Mono', ui-monospace, Consolas, monospace;
@@ -33,15 +35,40 @@ html { -webkit-text-size-adjust: 100%; }
 body {
   margin: 0;
   background-color: var(--bg);
-  background-image:
-    linear-gradient(var(--grid) 1px, transparent 1px),
-    linear-gradient(90deg, var(--grid) 1px, transparent 1px);
-  background-size: 32px 32px;
   color: var(--text);
   font: 400 1.0625rem/1.7 var(--font-sans);
   min-height: 100vh;
   display: flex;
   flex-direction: column;
+}
+
+/* Background: two fixed layers behind everything, painted once (no animation).
+   ::before = corner glows + film grain; ::after = grid that fades out from the top centre.
+   z-index -2 keeps them under the -1 citation highlight on the Sources page. */
+body::before,
+body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: -2;
+  pointer-events: none;
+}
+
+body::before {
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0.05 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),
+    radial-gradient(60rem 40rem at 0% 0%, var(--glow-1), transparent 70%),
+    radial-gradient(55rem 40rem at 100% 100%, var(--glow-2), transparent 70%);
+  background-size: 160px 160px, auto, auto;
+}
+
+body::after {
+  background-image:
+    linear-gradient(var(--grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+  background-size: 32px 32px;
+  -webkit-mask-image: radial-gradient(ellipse 85% 75% at 50% 15%, #000 30%, transparent 100%);
+          mask-image: radial-gradient(ellipse 85% 75% at 50% 15%, #000 30%, transparent 100%);
 }
 
 ::selection { background: var(--accent); color: var(--bg); }
@@ -66,8 +93,8 @@ a:hover { color: var(--accent); }
   position: sticky;
   top: 0;
   z-index: 10;
-  background: color-mix(in srgb, var(--bg) 88%, transparent);
-  backdrop-filter: blur(8px);
+  /* Nearly opaque instead of a backdrop blur: the blur is repainted on every scroll frame. */
+  background: color-mix(in srgb, var(--bg) 96%, transparent);
   border-bottom: 1px solid var(--border);
 }
 
@@ -234,6 +261,8 @@ main.wide { max-width: 72rem; }
     align-self: start;
     max-height: calc(100vh - 7rem);
     overflow-y: auto;
+    /* When the nav does scroll, don't hand leftover wheel motion to the page mid-gesture. */
+    overscroll-behavior: contain;
     padding-right: 0.5rem;
     /* Thin, low-key scrollbar that only lights up when the nav is hovered. */
     scrollbar-width: thin;
@@ -246,7 +275,13 @@ main.wide { max-width: 72rem; }
   .toc-wrap::-webkit-scrollbar-thumb { background: transparent; border-radius: 2px; }
   .toc-wrap:hover::-webkit-scrollbar-thumb { background: var(--border); }
   .toc-wrap::-webkit-scrollbar-thumb:hover { background: var(--muted); }
-  .toc { margin-bottom: 0; background: transparent; border: 0; }
+  .toc { margin-bottom: 0; background: transparent; border: 0; font-size: 0.78rem; line-height: 1.4; }
+  .toc a { padding-block: 0.18rem; }
+  .toc li.depth-2:not(:first-child) { margin-top: 0.4rem; }
+  .toc-icon { top: calc(0.18rem + 0.7em); }
+  /* Only the section being read shows its subheadings, so the list fits on screen
+     and doesn't turn into a second scroll area (the script adds .collapsible and .open). */
+  .toc.collapsible li.depth-3:not(.open) { display: none; }
   .toc summary { pointer-events: none; padding: 0 0 0.6rem; }
   .toc summary::before { content: '$ '; color: var(--muted); }
   .toc[open] summary::before { content: '$ '; }
@@ -412,7 +447,7 @@ main.wide { max-width: 72rem; }
 }
 
 /* Citations and reference list (rehype-citation) */
-.prose a[href^='#bib-'] { color: var(--accent-2); text-decoration: none; }
+.prose a[href*='#bib-'] { color: var(--accent-2); text-decoration: none; }
 .references, .csl-bib-body {
   margin-top: 1rem;
   font-size: 0.92rem;
@@ -422,6 +457,34 @@ main.wide { max-width: 72rem; }
   text-indent: -2rem;
   margin-bottom: 0.9rem;
   overflow-wrap: anywhere;
+  position: relative;
+  isolation: isolate;          /* keeps the highlight behind the text, not behind the page */
+  scroll-margin-top: 6rem;     /* clear the sticky header */
+}
+
+/* Arriving from an in-text citation (/sources/#bib-key): the entry's highlight wipes in from
+   the left, Metro style, flashes, then settles to a faint marker with a green bar. */
+.csl-entry:target::before {
+  content: '';
+  position: absolute;
+  inset: -0.35rem -0.75rem;
+  z-index: -1;
+  border-left: 3px solid var(--accent);
+  border-radius: 2px;
+  background: var(--accent-dim);
+  animation:
+    cite-wipe 0.55s cubic-bezier(0.1, 0.9, 0.2, 1) 0.15s both,
+    cite-settle 1.6s ease-out 0.9s both;
+}
+.csl-entry:target { animation: cite-text 1.8s ease-out 0.15s both; }
+@keyframes cite-wipe { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
+@keyframes cite-settle {
+  from { background-color: #3ddc9740; }
+  to   { background-color: #3ddc970d; }
+}
+@keyframes cite-text { 0%, 40% { color: #fff; } 100% { color: var(--text); } }
+@media (prefers-reduced-motion: reduce) {
+  .csl-entry:target, .csl-entry:target::before { animation: none; }
 }
 
 /* ---------- Footer ---------- */
@@ -449,6 +512,7 @@ main.wide { max-width: 72rem; }
     --text: #111; --muted: #444; --accent: #111; --accent-2: #111; --warn: #111;
   }
   body { background: #fff; font-size: 11pt; }
+  body::before, body::after { display: none; }
   .banner, .site-header, .site-footer, .toc-wrap { display: none; }
   .with-toc { display: block; }
   .prose strong { color: #000; }
@@ -525,7 +589,7 @@ main.wide { max-width: 72rem; }
 .tile-dark .tile-body { outline: 1px solid var(--border); outline-offset: -1px; }
 
 .prose .tile strong { color: inherit; }
-.prose .tile a[href^='#bib-'] { color: inherit; text-decoration: underline; text-decoration-thickness: 1px; }
+.prose .tile a[href*='#bib-'] { color: inherit; text-decoration: underline; text-decoration-thickness: 1px; }
 
 .tile-num {
   font: 300 clamp(2.6rem, 8vw, 3.6rem)/1 var(--font-sans);

@@ -63,6 +63,27 @@ function rehypeFixYearLetters() {
   };
 }
 
+/**
+ * Points in-text citations at the full entry on the Sources page
+ * (/sources/#bib-key) instead of the reference list at the bottom of the same page.
+ * Runs before rehypeBaseLinks, which adds the base path. The Sources page itself is left alone.
+ */
+function rehypeSourceLinks() {
+  /** @param {any} node */
+  const visit = (node) => {
+    const href = node.properties?.href;
+    if (node.type === 'element' && node.tagName === 'a' && typeof href === 'string' && href.startsWith('#bib-')) {
+      node.properties.href = '/sources/' + href;
+    }
+    node.children?.forEach(visit);
+  };
+  return (/** @type {any} */ tree, /** @type {any} */ file) => {
+    const path = String(file?.path ?? '').replace(/\\/g, '/');
+    if (path.endsWith('/pages/sources.md')) return;
+    visit(tree);
+  };
+}
+
 export default defineConfig({
   site: 'https://liamadale.github.io',
   base,
@@ -83,6 +104,7 @@ export default defineConfig({
           },
         ],
         rehypeFixYearLetters,
+        rehypeSourceLinks,
         rehypeBaseLinks,
       ],
     }),

@@ -14,17 +14,6 @@ Liam Dale & Michelle Stonecastle
 
 ---
 
-## The paradox
-
-- A reported global gap of 4.8 million professionals (ISC2, 2024a)
-- Yet about a third of organizations had no entry-level security staff (ISC2, 2024b)
-- Students struggle to land a first job
-
-Note:
-Open with the contrast: students hear the field is short millions of workers, then can't find a first job. ISC2's 2025 study shifted its focus from headcount to gaps in specific skills (SecurityInfoWatch, 2025). We come back to what the 4.8 million number really means in the 5 Whys.
-
----
-
 ## Problem statement
 
 The traditional application pipeline is breaking down for entry-level candidates.
