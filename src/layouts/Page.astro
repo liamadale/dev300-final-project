@@ -32,6 +32,12 @@ const tocItems = toc
   ? (headings as { depth: number; slug: string; text: string }[]).filter((h) => h.depth === 2 || h.depth === 3)
   : [];
 const hasToc = tocItems.length > 0;
+// Each ### entry remembers its ## section, so the side nav can show only the open section's subheadings.
+let currentSection = '';
+const tocEntries = tocItems.map((h) => {
+  if (h.depth === 2) currentSection = h.slug;
+  return { ...h, section: currentSection };
+});
 ---
 
 <Base title={title} description={subtitle} wide={hasToc}>
@@ -42,11 +48,11 @@ const hasToc = tocItems.length > 0;
           <summary>contents</summary>
           <nav aria-label="On this page">
             <ul>
-              {tocItems.map((h) => {
+              {tocEntries.map((h) => {
                 const icon = h.depth === 2 ? iconFor(h.slug) : undefined;
                 const [w, hgt, , , path] = icon?.icon ?? [];
                 return (
-                  <li class={`depth-${h.depth}`}>
+                  <li class={`depth-${h.depth}`} data-section={h.section}>
                     <a href={`#${h.slug}`} class={icon ? 'has-icon' : undefined}>
                       {icon && (
                         <svg class="toc-icon" viewBox={`0 0 ${w} ${hgt}`} aria-hidden="true">
@@ -94,6 +100,15 @@ const hasToc = tocItems.length > 0;
       .map((id) => document.getElementById(id))
       .filter((el): el is HTMLElement => el !== null);
 
+    const wrap = document.querySelector<HTMLElement>('.toc-wrap');
+    const toc = document.querySelector<HTMLElement>('.toc');
+    const items = [...document.querySelectorAll<HTMLLIElement>('.toc li')];
+    // With JS on, subheadings are folded away except under the section being read.
+    toc?.classList.add('collapsible');
+
+    let active: HTMLAnchorElement | undefined;
+    let openSection = '';
+
     const setActive = () => {
       // The active section is the last heading that has scrolled past the top of the screen.
       const offset = 120;
@@ -102,8 +117,27 @@ const hasToc = tocItems.length > 0;
         if (el.getBoundingClientRect().top - offset <= 0) current = el;
         else break;
       }
-      links.forEach((a) => a.removeAttribute('aria-current'));
-      if (current) links.get(current.id)?.setAttribute('aria-current', 'location');
+      const link = current ? links.get(current.id) : undefined;
+      if (link === active) return; // nothing changed: skip all DOM writes
+
+      active?.removeAttribute('aria-current');
+      link?.setAttribute('aria-current', 'location');
+      active = link;
+
+      const section = link?.closest('li')?.dataset.section ?? '';
+      if (section !== openSection) {
+        openSection = section;
+        items.forEach((li) => li.classList.toggle('open', li.dataset.section === section));
+      }
+
+      // Keep the highlighted entry visible inside the side nav without moving the page.
+      if (link && wrap && wrap.scrollHeight > wrap.clientHeight) {
+        const box = wrap.getBoundingClientRect();
+        const r = link.getBoundingClientRect();
+        if (r.top < box.top || r.bottom > box.bottom) {
+          wrap.scrollTop += r.top - box.top - wrap.clientHeight / 3;
+        }
+      }
     };
 
     let ticking = false;

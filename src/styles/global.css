@@ -66,8 +66,8 @@ a:hover { color: var(--accent); }
   position: sticky;
   top: 0;
   z-index: 10;
-  background: color-mix(in srgb, var(--bg) 88%, transparent);
-  backdrop-filter: blur(8px);
+  /* Nearly opaque instead of a backdrop blur: the blur is repainted on every scroll frame. */
+  background: color-mix(in srgb, var(--bg) 96%, transparent);
   border-bottom: 1px solid var(--border);
 }
 
@@ -234,6 +234,8 @@ main.wide { max-width: 72rem; }
     align-self: start;
     max-height: calc(100vh - 7rem);
     overflow-y: auto;
+    /* When the nav does scroll, don't hand leftover wheel motion to the page mid-gesture. */
+    overscroll-behavior: contain;
     padding-right: 0.5rem;
     /* Thin, low-key scrollbar that only lights up when the nav is hovered. */
     scrollbar-width: thin;
@@ -246,7 +248,13 @@ main.wide { max-width: 72rem; }
   .toc-wrap::-webkit-scrollbar-thumb { background: transparent; border-radius: 2px; }
   .toc-wrap:hover::-webkit-scrollbar-thumb { background: var(--border); }
   .toc-wrap::-webkit-scrollbar-thumb:hover { background: var(--muted); }
-  .toc { margin-bottom: 0; background: transparent; border: 0; }
+  .toc { margin-bottom: 0; background: transparent; border: 0; font-size: 0.78rem; line-height: 1.4; }
+  .toc a { padding-block: 0.18rem; }
+  .toc li.depth-2:not(:first-child) { margin-top: 0.4rem; }
+  .toc-icon { top: calc(0.18rem + 0.7em); }
+  /* Only the section being read shows its subheadings, so the list fits on screen
+     and doesn't turn into a second scroll area (the script adds .collapsible and .open). */
+  .toc.collapsible li.depth-3:not(.open) { display: none; }
   .toc summary { pointer-events: none; padding: 0 0 0.6rem; }
   .toc summary::before { content: '$ '; color: var(--muted); }
   .toc[open] summary::before { content: '$ '; }
