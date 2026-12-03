@@ -27,8 +27,7 @@ below are redacted: names, employers, and other identifying details have been re
 We talked to graduates of the program whether they had moved into security, were still looking, or
 had gone a different direction.
 
-- **Who we talked to:** Two graduates, who finished the Bellevue College Cybersecurity program in the last couple years. One
-  now works in security, one formerly in IT, and one is still looking for work.
+- **Who we talked to:** Two graduates who finished the Bellevue College Cybersecurity program in the last couple of years. One now works in an IT role growing into security, and the other, formerly in IT, is still looking for employment.
 - **How we found them:** Personal contacts
 - **How the interviews ran:** Informal one-on-one conversations during Fall 2026, lasting roughly
   30 to 60 minutes each.
@@ -68,7 +67,7 @@ Recently graduated, started work during education at Bellevue College, in an IT 
 2. **Career path:** Stopped job searching, letting current role grow into a security role instead.
 3. **What helped:** Extracurricular activities like competitions and networking events.
 4. **Entry-level postings:** Applied without checking too much about requirements. Never received word back from many applications, rejected often.
-5. **Preparation and advice:** Did not feel that Bellevue College provided advice or experience into how to turn their degree into a job. Advice they would give to an attending student is to spend time networking with people in  the Bellevue area to land a job.
+5. **Preparation and advice:** Did not feel that Bellevue College provided advice or experience into how to turn their degree into a job. Advice they would give to an attending student is to spend time networking with people in the Bellevue area to land a job.
 
 ## Interviews with employers and industry insiders
 
@@ -182,3 +181,6 @@ such as entry-level postings that ask for years of experience, matched what grad
 actually told us. Second, they fed into the "track record" criterion in the decision matrix in the
 [paper](/paper/), alongside the national survey data: a pathway scored higher when more of the
 graduates we interviewed said it helped them get hired.
+
+For the full exploratory question bank we prepared across graduates, employers, and working
+professionals, see [Appendix C: Interview Questionnaires](/questionnaires/).

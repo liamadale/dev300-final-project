@@ -169,7 +169,7 @@ Beginners take time and money to train before they pay off [@isc2_employers_act_
 </div>
 </div>
 </section>
-<p class="metro-status"><span class="status-dot" aria-hidden="true"></span><strong>Still in progress:</strong> graduate interview results and the bias check aren't in the paper yet, so track record scores may change.</p>
+<p class="metro-status"><span class="status-dot" aria-hidden="true"></span><strong>Still in progress:</strong> final PISCES track-record score, team reflections, and recorded presentation are being wrapped up.</p>
 </div>
 
 [Read the full paper](/paper/) for the analysis and evidence.
@@ -180,6 +180,7 @@ Beginners take time and money to train before they pay off [@isc2_employers_act_
 |---|---|
 | [Paper](/paper/) | The written research: root-cause analysis, pathway brainstorm, decision matrix and bias check. |
 | [Interviews](/interviews/) | Redacted notes from our interviews with graduates and employers. |
+| [Questionnaires](/questionnaires/) | Appendix C: full exploratory interview question bank and outreach prompts. |
 | [Slides](/slides/) | The presentation deck. Press **F** for fullscreen, **S** for speaker notes. |
 | [Video](/video/) | The recorded section. |
 | [Sources](/sources/) | Every source we cite. |
