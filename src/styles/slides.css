@@ -442,6 +442,9 @@
   border-radius: 6px;
 }
 .reveal .emp-stat strong { color: var(--warn); font-family: var(--r-heading-font); }
+.reveal .emp-card ul.heard { margin: 0.2em 0 0 1.1em; color: var(--text); }
+.reveal .emp-card ul.heard li + li { margin-top: 0.3em; }
+.reveal .emp-card ul.heard strong { color: var(--warn); font-family: var(--r-heading-font); }
 .reveal .emp-card em { font: 400 0.85em/1.2 var(--r-heading-font); font-style: normal; color: var(--accent); }
 
 /* ---------- Bias + reflection write-ins ---------- */
@@ -473,6 +476,8 @@
   border-radius: 10px;
 }
 .reveal .write-in p { margin: 0; }
+.reveal .write-in ul { margin: 0 0 0 1.2em; }
+.reveal .write-in li + li { margin-top: 0.25em; }
 .reveal .write-in .who {
   margin-bottom: 0.4em;
   font: 600 1em/1 var(--r-heading-font);
