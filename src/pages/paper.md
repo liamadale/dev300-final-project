@@ -406,3 +406,24 @@ The sources cited in this paper are listed below. For every source we used acros
 see the [Sources](/sources/) page.
 
 [^ref]
+
+## Appendix A: Team Member Roles and Contributions
+
+| Team Member | Roles | Key Contributions and Deliverables |
+| :--- | :--- | :--- |
+| **Liam Dale** | Web Architecture and Deployment Lead; Quantitative and Decision Matrix Lead; Presentation Deck Lead and Co-Presenter | Built and deployed the Astro site, Reveal.js slides, APA `rehype-citation` pipeline, and GitHub Pages workflow; completed an individual Module 06 Fishbone diagram, 5 Whys causal chain, and primary workforce research (`ISC2`, `ISACA`, `Lightcast`, `White House`); drafted the initial paper outline, Weighted Decision Matrix, and home-page visual summary; interviewed two Bellevue College cybersecurity graduates (`interviews.md`); rewrote `src/slides.md` and added the lightbox and dual-Fishbone layout; _[Add any final PISCES score updates or recording edits]_. |
+| **Michelle Stonecastle** | Project Planning and Research Strategy Lead; Field Research and Qualitative Lead; Root-Cause Synthesis and Quality Assurance Lead; Co-Presenter | Built the 20-step upfront action plan, Part 1 project plan, and 3-layer project scope; completed an individual Module 06 Fishbone diagram, 5 Whys causal chain, and primary workforce research (`ISC2 2025`, `SANS 2026`, `CyberSeek`, `BLS`); compiled the 40+ source `docs/SOURCE_VAULT.md` (APA 7 and Chicago 18th Edition) and verified citations; built the combined team Fishbone diagram (`fishbone-diagram-combined.png`) and expanded Divergent Thinking pathways; authored the Master Interview Question Guide (`Appendix C`) and conducted five Fall 2026 employer and insider interviews plus peer observations (`interviews.md`); drafted the Bias Check (including self-reporting bias) and Findings summary, and co-delivers the presentation; designed reusable prompt workflows, structured Markdown checklists, and compliance and rubric audit gates to prevent drift and verify drafts, citations, and deliverables across the project. |
+
+## Appendix B: Individual Reflections
+
+### Michelle Stonecastle
+
+When I started my Bachelor of Applied Science (BAS) in Cybersecurity, school and industry headlines promised millions of open jobs, yet classmates, working IT staff, and recent graduates described barriers everywhere. Digging into NIST, ISACA, and ISC2 studies alongside our interviews showed why: massive floods of online applications and bots push employers toward automated filters, ghost postings, and mid-level requirements instead of entry-level hiring. Building our problem statement, combining both Fishbone diagrams, and running the 5 Whys and Bias Check forced me to slow down and see the problem from the employer side too, not just blame hiring tools. Working with a proactive accountability partner also taught me how to split work cleanly and rely on structured Markdown checklists and audits to keep a large project aligned. Going forward, I know mass-applying online wastes time; instead, I am focusing my job search on networking, word of mouth, hands-on portfolio projects, and selective applications to roles I genuinely want.
+
+### Liam Dale
+
+_[To be completed by Liam Dale.]_
+
+## Appendix C: Unanswered Interview Questionnaires
+
+Before conducting field conversations, we built a full exploratory question bank covering Bellevue College graduates, general employers, small-business owners, security leaders, and working professionals. Each conversation drew on the subset of questions relevant to that person's role, and the complete unanswered question bank is published on the [Interview Questionnaires](/questionnaires/) page alongside our redacted field notes on [Interviews](/interviews/).
