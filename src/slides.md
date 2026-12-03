@@ -52,7 +52,7 @@ The 4.8 million "gap" comes from ISC2's 2024 workforce study (ISC2, 2024a). The 
 <div class="process">
 <div class="proc"><span class="proc-n">01</span>:fa-magnifying-glass:<b>Problem</b><em>Root-cause analysis</em><span>Fishbone diagram + 5 Whys</span></div>
 <div class="proc"><span class="proc-n">02</span>:fa-code-branch:<b>Idea Generation</b><em>Divergent thinking</em><span>Brainstormed 36 pathways</span></div>
-<div class="proc"><span class="proc-n">03</span>:fa-scale-balanced:<b>Analysis</b><em>Convergent thinking</em><span>Weighted decision matrix</span></div>
+<div class="proc"><span class="proc-n">03</span>:fa-scale-balanced:<b>Analysis</b><em>Convergent thinking + interviews</em><span>Weighted decision matrix · 7 interviews with grads and employers</span></div>
 <div class="proc"><span class="proc-n">04</span>:fa-flag-checkered:<b>Decision</b><em>Recommendations</em><span>For students and employers</span></div>
 <div class="proc"><span class="proc-n">05</span>:fa-eye:<b>Reflection</b><em>Bias check</em><span>What could skew our results</span></div>
 </div>
@@ -227,4 +227,17 @@ Each of us presents our own bias here. [Finish this slide once the paper's bias 
 <p class="deck-foot">:fa-book: Full sources: liamadale.github.io/dev300-final-project/sources/</p>
 
 Note:
-Each of us talks about our own experience of the quarter and of making this project. Thank the audience and take questions.
+Each of us talks about our own experience of the quarter and of making this project.
+
+---
+
+<p class="kicker">DEV300 Final Project</p>
+
+# Thanks for watching
+
+Liam Dale & Michelle Stonecastle
+
+<p class="ai-credit">Paper, interviews and sources: liamadale.github.io/dev300-final-project/</p>
+
+Note:
+Thank the audience and take questions.
