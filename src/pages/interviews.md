@@ -27,17 +27,11 @@ below are redacted: names, employers, and other identifying details have been re
 We talked to graduates of the program whether they had moved into security, were still looking, or
 had gone a different direction.
 
-- **Who we talked to:** _[number] graduates, who finished the program between [years]. [How many]
-  now work in security, [how many] in IT, and [how many] are still looking or work outside the
-  field._
-- **How we found them:** _[e.g. LinkedIn, instructors, the program's alumni network, personal
-  contacts]._
-- **How the interviews ran:** _[format, e.g. video call or in person], about [length] minutes each,
-  between [dates]._
-
-### Interviewee #1
-
-_[Short redacted background, e.g. "Graduated 2024, now works as a SOC analyst."]_
+- **Who we talked to:** Two graduates, who finished the Bellevue College Cybersecurity program in the last couple years. One
+  now works in security, one formerly in IT, and one is still looking for work.
+- **How we found them:** Personal contacts
+- **How the interviews ran:** Informal one-on-one conversations during Fall 2026, lasting roughly
+  30 to 60 minutes each.
 
 #### Questions we asked
 
@@ -52,13 +46,29 @@ _[Short redacted background, e.g. "Graduated 2024, now works as a SOC analyst."]
 5. **Preparation and advice:** How well did the program prepare you for the work and the
    interviews, and what advice would you give a current student?
 
+### Interviewee #1
+
+Recently graduated, had prior experience as IT in a help desk position. Completed IT contract work as well. Currently looking for employment within the field.
+
 #### Answers we received
 
-1. **Starting point:** _[...]_
-2. **Career path:** _[...]_
-3. **What helped:** _[...]_
-4. **Entry-level postings:** _[...]_
-5. **Preparation and advice:** _[...]_
+1. **Starting point:** Experience working IT in a help desk position,  extracurricular activities and contract work. Hoping for a job working within security engineering, like penetration testing.
+2. **Career path:** Unable to find a job within the field, lack of responses from job postings.
+3. **What helped:** Certifications and extracurricular activities like attending conferences or competitions.
+4. **Entry-level postings:** Postings online fail to properly disclose what kind of applicant they are looking for. Leading to nearly every request of theirs being rejected without a clear reason why. Personally feels that companies are unwilling to pay for training new staff; Feels there's a general hiring freeze across the IT industry.
+5. **Preparation and advice:** Certain classes from Bellevue College provided a lot of help with the post-graduate journey like Project Management. But overall there was no easily accessible interview prep courses. Advice they gave was to focus on self-propelled learning at Bellevue College, there's lots of flexibility in classes and becoming an honorary TA provides lots of opportunities to learn at a higher level.  
+
+### Interviewee #2
+
+Recently graduated, started work during education at Bellevue College, in an IT infrastructure job. Job has grown to more of a system admin role by taking on more responsibility. 
+
+#### Answers we received
+
+1. **Starting point:** No IT experience prior to job obtained during time at BC. Was looking for a security engineer role in governance and compliance.
+2. **Career path:** Stopped job searching, letting current role grow into a security role instead.
+3. **What helped:** Extracurricular activities like competitions and networking events.
+4. **Entry-level postings:** Applied without checking too much about requirements. Never received word back from many applications, rejected often.
+5. **Preparation and advice:** Did not feel that Bellevue College provided advice or experience into how to turn their degree into a job. Advice they would give to an attending student is to spend time networking with people in  the Bellevue area to land a job.
 
 ## Interviews with employers and industry insiders
 
