@@ -142,6 +142,23 @@ The middle scores are close (37–38), so the matrix supports combining pathways
 
 ---
 
+<p class="step"><span class="step-n">03</span> Analysis · Interviews</p>
+
+## What we heard
+
+<p class="lede">7 conversations, one pattern: <b>the jobs exist, but beginners can't get in.</b></p>
+<div class="emp">
+<div class="emp-card">:fa-user-graduate:<b>2 recent graduates</b><span>Bellevue College cybersecurity program</span><ul class="heard"><li>Applications went unanswered or were rejected with no reason given</li><li>Competitions, conferences and networking helped most</li><li>Neither felt the program prepared them for the job search</li></ul><em>Backs: Build hands-on proof · Network locally</em></div>
+<div class="emp-card">:fa-building:<b>5 employers and insiders</b><span>Small vendor, large tech, city government, mortgage</span><ul class="heard"><li>One small vendor got <strong>~2,000 applicants in 48 hours</strong>, then hired by referral only</li><li>Teams work 50–60 hour weeks but have no time to train new hires</li><li>Hiring freezes keep postings up while roles go unfilled</li></ul><em>Backs: Apprenticeships · Fixing postings</em></div>
+</div>
+<p class="deck-foot">:fa-comments: Full interviews: liamadale.github.io/dev300-final-project/interviews/</p>
+
+Note:
+Graduates and employers described the same gap from opposite sides. Graduates send applications that get no answer; employers are swamped by bot and unqualified applicants, so they stop posting publicly and hire people they already know. That's why networking and hands-on proof matter so much in our student recommendations. Employers also told us they're understaffed but have no time to train beginners, which is the case for apprenticeships.
+All names and employers are redacted. Survivorship bias applies here too (see the bias slide).
+
+---
+
 <p class="step"><span class="step-n">04</span> Decision · Students</p>
 
 ## Recommendations: students
@@ -183,7 +200,7 @@ If asked why apprenticeships ranked low in our matrix: slots are scarce, so few 
 
 <div class="bias-main">:fa-eye-slash:<span><b>Survivorship bias:</b> graduates who landed jobs may be easier to reach and more willing to talk than those still looking, so what "worked" may look more reliable than it is.</span></div>
 <div class="write-ins">
-<div class="write-in"><p class="who">:fa-pen: Liam</p><p class="placeholder">[A bias Liam noticed in our process, and how it limits our conclusions]</p></div>
+<div class="write-in"><p class="who">:fa-pen: Liam</p><p>I spent a lot of time participating in extracurricular activities. I will favor them more than other options, which might provide a distorted view.</p></div>
 <div class="write-in"><p class="who">:fa-pen: Michelle</p><p><strong>Self-reporting and selection bias:</strong> local contacts and informal interviews reveal real hiring friction, yet they act as a reality check rather than proof of national hiring rates.</p></div>
 </div>
 
@@ -199,7 +216,11 @@ Each of us presents our own bias here. [Finish this slide once the paper's bias 
 <div class="reflect">
 <div class="reflect-art-wrap">{{reflection-art}}</div>
 <div class="write-ins stacked">
-<div class="write-in"><p class="who">:fa-pen: Liam</p><p class="placeholder">[Your experience this quarter and building this project]</p></div>
+<div class="write-in"><p class="who">:fa-pen: Liam</p><ul>
+<li>Worked independently, checked each other's work.</li>
+<li>Siloed at the beginning of the quarter, collaborated better towards the end.</li>
+<li>Both of us were very responsive. However, text communication sometimes muddied inflection.</li>
+</ul></div>
 <div class="write-in"><p class="who">:fa-pen: Michelle</p><p>Combining both Fishbones and running the 5 Whys shifted me from blaming hiring tools to seeing employer constraints too. I am shifting my search from mass applications to networking, word of mouth, and portfolio proof.</p></div>
 </div>
 </div>
