@@ -1,0 +1,60 @@
+<svg class="reflect-art" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 400" role="img" aria-labelledby="reflect-art-title">
+<title id="reflect-art-title">Two people sit on a ledge at night, seen from behind, looking back along a glowing path. The path winds from the horizon toward them through five lit points: problem, ideas, analysis, decision, reflection. A moon above shows a terminal prompt.</title>
+<defs>
+<radialGradient id="ra-moon" cx="50%" cy="50%" r="50%">
+<stop offset="0%" stop-color="#3ddc97" stop-opacity="0.35"/>
+<stop offset="100%" stop-color="#3ddc97" stop-opacity="0"/>
+</radialGradient>
+<radialGradient id="ra-glow" cx="50%" cy="50%" r="50%">
+<stop offset="0%" stop-color="#5cc8f0" stop-opacity="0.45"/>
+<stop offset="100%" stop-color="#5cc8f0" stop-opacity="0"/>
+</radialGradient>
+<linearGradient id="ra-path" x1="0" y1="0" x2="0" y2="1">
+<stop offset="0%" stop-color="#3ddc97" stop-opacity="0.25"/>
+<stop offset="100%" stop-color="#3ddc97" stop-opacity="1"/>
+</linearGradient>
+<clipPath id="ra-ground"><rect x="0" y="232" width="560" height="168"/></clipPath>
+</defs>
+<g class="ra-stars" fill="#eaf0f5">
+<circle cx="48" cy="40" r="1.4"/>
+<circle cx="120" cy="92" r="1"/>
+<circle cx="190" cy="30" r="1.6"/>
+<circle cx="262" cy="74" r="1"/>
+<circle cx="318" cy="22" r="1.2"/>
+<circle cx="520" cy="44" r="1.4"/>
+<circle cx="500" cy="150" r="1"/>
+<circle cx="84" cy="168" r="1.2"/>
+<circle cx="230" cy="140" r="1"/>
+<circle cx="350" cy="120" r="1.3"/>
+</g>
+<circle cx="430" cy="96" r="90" fill="url(#ra-moon)"/>
+<circle cx="430" cy="96" r="44" fill="#0e141b" stroke="#3ddc97" stroke-width="2"/>
+<text x="410" y="108" font-family="IBM Plex Mono, monospace" font-size="34" font-weight="600" fill="#3ddc97">&gt;</text>
+<rect class="ra-cursor" x="434" y="82" width="16" height="28" fill="#3ddc97"/>
+<g clip-path="url(#ra-ground)" stroke="#3ddc97" stroke-opacity="0.18" stroke-width="1">
+<path d="M300 232 L-260 400 M300 232 L-100 400 M300 232 L60 400 M300 232 L220 400 M300 232 L380 400 M300 232 L540 400 M300 232 L700 400 M300 232 L860 400"/>
+<path d="M0 240 H560 M0 254 H560 M0 276 H560 M0 310 H560 M0 360 H560"/>
+</g>
+<line x1="0" y1="232" x2="560" y2="232" stroke="#5cc8f0" stroke-opacity="0.55" stroke-width="1.5"/>
+<path d="M300 234 C 326 242, 296 250, 314 259 S 284 280, 320 291 S 388 308, 364 326 S 420 352, 446 374" fill="none" stroke="url(#ra-path)" stroke-width="3" stroke-linecap="round"/>
+<g class="ra-nodes" font-family="IBM Plex Mono, monospace" font-size="11" fill="#a9b6c4">
+<g style="--n:0"><circle cx="300" cy="234" r="4" fill="#3ddc97"/><text x="312" y="238">problem</text></g>
+<g style="--n:1"><circle cx="314" cy="259" r="5" fill="#3ddc97"/><text x="328" y="263">ideas</text></g>
+<g style="--n:2"><circle cx="320" cy="291" r="6" fill="#3ddc97"/><text x="336" y="295">analysis</text></g>
+<g style="--n:3"><circle cx="364" cy="326" r="7" fill="#3ddc97"/><text x="381" y="330">decision</text></g>
+<g style="--n:4"><circle cx="446" cy="374" r="8" fill="#5cc8f0"/><text x="462" y="378" fill="#eaf0f5">reflection</text></g>
+</g>
+<path d="M20 400 L36 352 Q40 344 50 344 L276 344 Q288 344 290 354 L300 400 Z" fill="#0e141b" stroke="#213040" stroke-width="2"/>
+<path d="M44 360 H282" stroke="#213040" stroke-width="1"/>
+<circle cx="190" cy="336" r="34" fill="url(#ra-glow)"/>
+<path d="M176 344 L180 324 L204 324 L200 344 Z" fill="#131a23" stroke="#5cc8f0" stroke-width="1.5"/>
+<path d="M170 344 H208" stroke="#5cc8f0" stroke-width="2" stroke-linecap="round"/>
+<g fill="#131a23" stroke="#3ddc97" stroke-width="2">
+<path d="M104 344 C 104 308, 114 292, 136 290 C 158 292, 168 308, 168 344 Z"/>
+<circle cx="136" cy="270" r="16" transform="rotate(8 136 270)"/>
+</g>
+<g fill="#131a23" stroke="#5cc8f0" stroke-width="2">
+<path d="M214 344 C 214 312, 223 298, 242 296 C 261 298, 270 312, 270 344 Z"/>
+<circle cx="242" cy="278" r="14.5" transform="rotate(-8 242 278)"/>
+</g>
+</svg>

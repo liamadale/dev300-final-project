@@ -408,6 +408,21 @@ main.wide { max-width: 72rem; }
   border-radius: 6px;
 }
 
+/* Two diagrams side by side (the fishbones), each labeled underneath; stacked on phones */
+.prose .side-by-side {
+  display: grid;
+  /* Widths match each image's aspect ratio, so both diagrams end up the same height */
+  grid-template-columns: 1.3fr 2.06fr;
+  gap: 1rem;
+  align-items: center;
+  margin: 1.5rem 0 0.5rem;
+}
+.prose .side-by-side p { margin: 0; text-align: center; }
+.prose .side-by-side img { max-width: 100%; margin: 0 auto 0.4rem; background: #fff; }
+@media (max-width: 36rem) {
+  .prose .side-by-side { grid-template-columns: 1fr; }
+}
+
 /* Photos (files named photo-*.jpg/png in src/assets): full width, cropped to one shape,
    and dimmed slightly so they sit in the dark theme. Diagrams keep the rule above. */
 .prose img[src*='/photo-'] {

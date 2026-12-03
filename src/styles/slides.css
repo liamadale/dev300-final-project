@@ -2,7 +2,7 @@
 :root {
   --r-background-color: #06090d;
   --r-main-font: 'IBM Plex Sans', system-ui, sans-serif;
-  --r-main-font-size: 36px;
+  --r-main-font-size: 32px;
   --r-main-color: #eaf0f5;
   --r-heading-font: 'IBM Plex Mono', ui-monospace, monospace;
   --r-heading-color: #ffffff;
@@ -50,11 +50,18 @@
   text-transform: uppercase;
   color: #3ddc97;
 }
-.reveal .sources { font-size: 0.6em; text-align: left; }
+/* Title slide: AI tools credit, under the authors */
+.reveal .ai-credit {
+  margin-top: 1.6em;
+  font-family: var(--r-heading-font);
+  font-size: 0.45em;
+  color: #a9b6c4;
+}
 .reveal .compact { font-size: 0.7em; }
 .reveal .compact li { margin-bottom: 0.4em; }
 .reveal .progress { color: #3ddc97; }
-.reveal .slide-number { background: transparent; color: #a9b6c4; font-family: var(--r-heading-font); }
+/* Bottom-left, so it doesn't sit under reveal's navigation arrows in the bottom-right. */
+.reveal .slide-number { background: transparent; color: #a9b6c4; font-family: var(--r-heading-font); right: auto; left: 16px; bottom: 12px; }
 .back {
   position: fixed;
   top: 12px;
@@ -65,3 +72,435 @@
   text-decoration: none;
 }
 .back:hover { color: #3ddc97; }
+
+/* ===================================================================
+   Slide components (used as raw HTML in src/slides.md)
+   Tokens match the site: see :root in global.css.
+   =================================================================== */
+.reveal {
+  --bg: #06090d;
+  --surface: #0e141b;
+  --surface-2: #131a23;
+  --border: #213040;
+  --text: #eaf0f5;
+  --muted: #a9b6c4;
+  --accent: #3ddc97;
+  --accent-2: #5cc8f0;
+  --warn: #f2b84b;
+  --violet: #c79bf2;
+  /* Decision-matrix series (validated for the dark surface; see dataviz palette check). */
+  --c-cost: #2aa3d4;
+  --c-time: #cc8f2a;
+  --c-access: #1fad74;
+  --c-track: #9d76d6;
+}
+.reveal svg.fa { width: 1em; height: 1em; vertical-align: -0.125em; flex: none; }
+.reveal mark { background: #3ddc9726; color: var(--text); padding: 0 0.15em; border-radius: 3px; box-shadow: inset 0 -2px 0 var(--accent); }
+.reveal cite { font-style: normal; font-family: var(--r-heading-font); font-size: 0.72em; color: var(--muted); white-space: nowrap; }
+.reveal .lede { font-size: 0.8em; color: var(--muted); margin: 0 0 0.7em; }
+.reveal .lede b { color: var(--text); }
+.reveal .placeholder { color: var(--muted); font-style: italic; }
+
+/* Step marker: where the slide sits in Problem → … → Reflection */
+.reveal .step {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6em;
+  margin: 0 0 0.3em;
+  font: 600 0.5em/1 var(--r-heading-font);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+.reveal .step-n {
+  padding: 0.3em 0.5em;
+  border: 1px solid var(--accent);
+  border-radius: 4px;
+  background: #3ddc9714;
+}
+
+/* ---------- Problem statement ---------- */
+.reveal blockquote.problem {
+  width: 100%;
+  margin: 0.4em 0 0.7em;
+  padding: 0.8em 1.1em;
+  box-sizing: border-box;
+  text-align: left;
+  font-style: normal;
+  font-size: 0.9em;
+  line-height: 1.5;
+  background: linear-gradient(135deg, #3ddc9714, #0e141bcc 60%);
+  border: 1px solid var(--border);
+  border-left: 6px solid var(--accent);
+  border-radius: 10px;
+  box-shadow: 0 0 40px #3ddc9718;
+  position: relative;
+}
+.reveal blockquote.problem::before {
+  content: '“';
+  position: absolute;
+  top: -0.35em;
+  right: 0.3em;
+  font: 600 4em/1 var(--r-heading-font);
+  color: #3ddc9733;
+}
+.reveal blockquote.problem p { margin: 0; }
+.reveal blockquote.problem cite { display: block; margin-top: 0.5em; text-align: right; }
+.reveal .wwww { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.5em; text-align: left; }
+.reveal .wwww > div {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  column-gap: 0.45em;
+  align-items: center;
+  padding: 0.5em 0.65em;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  font-size: 0.55em;
+  line-height: 1.35;
+}
+.reveal .wwww svg.fa { color: var(--accent-2); font-size: 1.3em; }
+.reveal .wwww b { font-family: var(--r-heading-font); color: var(--accent-2); text-transform: uppercase; letter-spacing: 0.08em; }
+.reveal .wwww span { grid-column: 1 / -1; margin-top: 0.3em; color: var(--text); }
+
+/* ---------- Process pipeline ---------- */
+.reveal .process { display: flex; gap: 0.9em; margin-top: 0.8em; }
+.reveal .proc {
+  flex: 1;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.25em;
+  padding: 1.1em 0.5em 0.9em;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-top: 3px solid var(--accent);
+  border-radius: 10px;
+  font-size: 0.6em;
+  line-height: 1.3;
+}
+.reveal .proc:not(:last-child)::after {
+  content: '→';
+  position: absolute;
+  right: -1.2em;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--accent);
+  font: 600 1.3em/1 var(--r-heading-font);
+}
+.reveal .proc-n { font: 600 0.8em/1 var(--r-heading-font); color: var(--muted); }
+.reveal .proc svg.fa { font-size: 2.2em; color: var(--accent); margin: 0.3em 0; }
+.reveal .proc b { font: 600 1.15em/1.2 var(--r-heading-font); color: var(--text); }
+.reveal .proc em { color: var(--accent-2); font-style: normal; }
+.reveal .proc span { color: var(--muted); }
+.reveal .process-foot { margin-top: 1.2em; font-size: 0.55em; color: var(--muted); }
+.reveal .process-foot svg.fa { color: var(--accent-2); margin-right: 0.3em; }
+
+/* ---------- Fishbone ---------- */
+.reveal img.fishbone {
+  display: block;
+  margin: 0.2em auto 0;
+  max-height: 520px;
+  max-width: 100%;
+  padding: 14px;
+  background: #fbfcfd;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  box-shadow: 0 0 0 6px #3ddc9714, 0 20px 50px #0008;
+}
+
+/* Two fishbones side by side, each labeled underneath */
+.reveal .fishbones {
+  display: flex;
+  gap: 24px;
+  justify-content: center;
+  align-items: center;
+}
+.reveal .fishbones figure { flex: 1.3; margin: 0; min-width: 0; }
+/* Michelle's is wider: grow by aspect ratio so both diagrams are the same height */
+.reveal .fishbones figure:last-child { flex: 2.06; }
+.reveal .fishbones img.fishbone { max-height: 470px; padding: 10px; }
+.reveal .fishbones figcaption {
+  margin-top: 0.5em;
+  font: 600 0.55em/1 var(--r-heading-font);
+  color: var(--accent);
+}
+
+/* ---------- 5 Whys: a chain that drills down to a root ---------- */
+.reveal ol.whys {
+  list-style: none;
+  margin: 0.2em 0 0;
+  padding: 0;
+  text-align: left;
+  font-size: 0.6em;
+  position: relative;
+}
+.reveal ol.whys::before {
+  content: '';
+  position: absolute;
+  left: 1.3em;
+  top: 1em;
+  bottom: -1.2em;
+  border-left: 2px dashed #3ddc9766;
+}
+.reveal ol.whys li {
+  display: flex;
+  align-items: center;
+  gap: 0.8em;
+  margin: 0 0 0.5em;
+  counter-increment: why;
+}
+.reveal ol.whys li::before { content: none; }
+.reveal ol.whys li > svg.fa {
+  position: relative;
+  box-sizing: content-box;
+  padding: 0.55em;
+  font-size: 1.15em;
+  color: var(--bg);
+  background: var(--accent);
+  border-radius: 50%;
+  box-shadow: 0 0 0 4px var(--bg);
+}
+/* Each step steps further right, like digging down a level. */
+.reveal ol.whys li > div {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  padding: 0.4em 0.8em;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+}
+.reveal ol.whys li:nth-child(2) > div { margin-left: 1.5em; }
+.reveal ol.whys li:nth-child(3) > div { margin-left: 3em; }
+.reveal ol.whys li:nth-child(4) > div { margin-left: 4.5em; }
+.reveal ol.whys li:nth-child(5) > div { margin-left: 6em; }
+.reveal ol.whys b { font-family: var(--r-heading-font); color: var(--accent); }
+.reveal ol.whys b::before { content: 'WHY ' counter(why) ' · '; color: var(--muted); font-weight: 400; }
+.reveal ol.whys strong { color: var(--warn); }
+.reveal .root {
+  display: flex;
+  align-items: center;
+  gap: 0.8em;
+  margin-top: 0.6em;
+  padding: 0.6em 0.9em;
+  text-align: left;
+  font-size: 0.62em;
+  background: linear-gradient(90deg, #f2b84b22, #0e141b);
+  border: 1px solid var(--warn);
+  border-radius: 10px;
+}
+.reveal .root > svg.fa { font-size: 1.5em; color: var(--warn); }
+.reveal .root b { color: var(--warn); font-family: var(--r-heading-font); }
+.reveal .root strong { color: var(--warn); }
+
+/* ---------- Brainstorm board ---------- */
+.reveal .notes-board { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.7em; text-align: left; }
+.reveal .sticky {
+  --c: var(--accent);
+  display: flex;
+  flex-direction: column;
+  gap: 0.3em;
+  padding: 0.7em 0.8em 0.8em;
+  font-size: 0.55em;
+  line-height: 1.35;
+  background: color-mix(in srgb, var(--c) 10%, var(--surface));
+  border: 1px solid color-mix(in srgb, var(--c) 45%, transparent);
+  border-top: 4px solid var(--c);
+  border-radius: 4px 4px 10px 4px;
+  box-shadow: 0 10px 24px #0007;
+  transform: rotate(var(--tilt, -1deg));
+}
+.reveal .sticky:nth-child(2n) { --tilt: 1.2deg; }
+.reveal .sticky:nth-child(3n) { --tilt: -0.6deg; }
+.reveal .sticky:nth-child(5) { grid-column: 1 / span 1; }
+.reveal .sticky.s-green { --c: var(--accent); }
+.reveal .sticky.s-cyan { --c: var(--accent-2); }
+.reveal .sticky.s-amber { --c: var(--warn); }
+.reveal .sticky.s-violet { --c: var(--violet); }
+.reveal .sticky svg.fa { font-size: 1.6em; color: var(--c); }
+.reveal .sticky b { font-family: var(--r-heading-font); color: var(--text); }
+.reveal .sticky span { color: var(--muted); }
+
+/* ---------- Decision matrix chart (stacked bars) ---------- */
+.reveal .rank { text-align: left; font-size: 0.5em; }
+.reveal .rank-legend { display: flex; flex-wrap: wrap; gap: 0.4em 1.4em; margin: 0 0 0.9em 15.5em; font-family: var(--r-heading-font); color: var(--muted); }
+.reveal .rank-legend span { display: inline-flex; align-items: center; gap: 0.45em; }
+.reveal .rank-legend .rank-max { margin-left: auto; margin-right: 3.2em; }
+.reveal .sw { display: inline-block; width: 0.9em; height: 0.9em; border-radius: 3px; }
+.reveal .c-cost { background: var(--c-cost); }
+.reveal .c-time { background: var(--c-time); }
+.reveal .c-access { background: var(--c-access); }
+.reveal .c-track { background: var(--c-track); }
+.reveal .rank-row { display: grid; grid-template-columns: 15em 1fr 3.2em; align-items: center; gap: 0.6em; margin-bottom: 0.45em; }
+.reveal .rank-label { text-align: right; color: var(--text); }
+.reveal .rank-row.top .rank-label { color: var(--accent); font-weight: 600; }
+/* The track is the full 0–50 scale, with recessive gridlines every 10 points. */
+.reveal .rank-track {
+  height: 1.9em;
+  border-radius: 4px;
+  background:
+    repeating-linear-gradient(90deg, transparent 0 calc(20% - 1px), #21304099 calc(20% - 1px) 20%),
+    #0e141b99;
+}
+.reveal .rank-bar { display: flex; gap: 2px; height: 100%; width: calc(var(--t) / 50 * 100%); }
+.reveal .seg {
+  position: relative;
+  flex: var(--v) 1 0;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font: 600 0.9em/1 var(--r-heading-font);
+  color: var(--bg);
+  cursor: default;
+}
+.reveal .seg:last-child { border-radius: 0 4px 4px 0; }
+.reveal .seg:hover { filter: brightness(1.2); }
+.reveal .seg:hover::after {
+  content: attr(data-tip);
+  position: absolute;
+  bottom: calc(100% + 6px);
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 0.35em 0.6em;
+  white-space: nowrap;
+  font-weight: 400;
+  color: var(--text);
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  box-shadow: 0 6px 18px #000a;
+  z-index: 5;
+}
+.reveal .rank-total { font: 600 1.3em/1 var(--r-heading-font); color: var(--text); }
+.reveal .rank-row.top .rank-total { color: var(--accent); }
+.reveal .rank-foot { margin: 0.9em 0 0; color: var(--muted); font-size: 0.85em; }
+/* Bars sweep in, top row first, each time the slide is shown. */
+@keyframes rank-grow {
+  from { clip-path: inset(0 100% 0 0); }
+  to { clip-path: inset(0 0 0 0); }
+}
+.reveal .slides section.present .rank-bar {
+  animation: rank-grow 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  animation-delay: calc(var(--r) * 90ms + 250ms);
+}
+
+/* ---------- Student recommendations: a "recipe" of stacked pathways ---------- */
+.reveal .recipe { display: flex; align-items: stretch; gap: 0.4em; }
+.reveal .rec {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.4em;
+  padding: 1em 0.7em;
+  font-size: 0.58em;
+  line-height: 1.35;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+}
+.reveal .rec svg.fa {
+  box-sizing: content-box;
+  font-size: 1.9em;
+  padding: 0.5em;
+  color: var(--accent);
+  background: #3ddc9714;
+  border: 1px solid #3ddc9755;
+  border-radius: 50%;
+}
+.reveal .rec:first-child { border-color: var(--accent); box-shadow: 0 0 30px #3ddc9722; }
+.reveal .rec b { font: 600 1.1em/1.2 var(--r-heading-font); color: var(--text); }
+.reveal .rec span { color: var(--muted); flex: 1; }
+.reveal .rec em { font: 400 0.85em/1 var(--r-heading-font); font-style: normal; color: var(--accent); }
+.reveal .plus { align-self: center; font: 600 1em/1 var(--r-heading-font); font-style: normal; color: var(--accent); }
+
+/* ---------- Employer recommendations ---------- */
+.reveal .emp { display: grid; grid-template-columns: 1fr 1fr; gap: 1em; margin-top: 0.6em; text-align: left; }
+.reveal .emp-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5em;
+  padding: 1.1em 1.2em;
+  font-size: 0.62em;
+  line-height: 1.4;
+  background: linear-gradient(160deg, #5cc8f014, var(--surface) 55%);
+  border: 1px solid var(--border);
+  border-top: 3px solid var(--accent-2);
+  border-radius: 12px;
+}
+.reveal .emp-card > svg.fa { font-size: 2.2em; color: var(--accent-2); }
+.reveal .emp-card b { font: 600 1.2em/1.25 var(--r-heading-font); color: var(--text); }
+.reveal .emp-card span { color: var(--muted); }
+.reveal .emp-stat {
+  margin: 0.3em 0 0;
+  padding: 0.6em 0.8em;
+  background: var(--bg);
+  border-left: 3px solid var(--warn);
+  border-radius: 6px;
+}
+.reveal .emp-stat strong { color: var(--warn); font-family: var(--r-heading-font); }
+.reveal .emp-card em { font: 400 0.85em/1.2 var(--r-heading-font); font-style: normal; color: var(--accent); }
+
+/* ---------- Bias + reflection write-ins ---------- */
+.reveal .bias-main {
+  display: flex;
+  align-items: center;
+  gap: 0.8em;
+  margin: 0.4em 0 0.9em;
+  padding: 0.8em 1em;
+  text-align: left;
+  font-size: 0.68em;
+  line-height: 1.4;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-left: 6px solid var(--warn);
+  border-radius: 10px;
+}
+.reveal .bias-main > svg.fa { font-size: 2em; color: var(--warn); }
+.reveal .bias-main b { color: var(--warn); font-family: var(--r-heading-font); }
+.reveal .write-ins { display: grid; grid-template-columns: 1fr 1fr; gap: 1em; text-align: left; }
+.reveal .write-ins.stacked { grid-template-columns: 1fr; align-content: center; }
+.reveal .write-in {
+  min-height: 6.5em;
+  padding: 0.8em 1em;
+  font-size: 0.6em;
+  line-height: 1.4;
+  background: #0e141b99;
+  border: 1.5px dashed #3ddc9766;
+  border-radius: 10px;
+}
+.reveal .write-in p { margin: 0; }
+.reveal .write-in .who {
+  margin-bottom: 0.4em;
+  font: 600 1em/1 var(--r-heading-font);
+  color: var(--accent);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+.reveal .reflect { display: grid; grid-template-columns: 1.15fr 1fr; gap: 1.2em; align-items: center; }
+.reveal .reflect-art-wrap svg { display: block; width: 100%; height: auto; }
+.reveal .deck-foot { margin-top: 0.8em; font: 400 0.42em/1 var(--r-heading-font); color: var(--muted); }
+.reveal .deck-foot svg.fa { color: var(--accent-2); margin-right: 0.3em; }
+
+/* Reflection art: blinking prompt, twinkling stars, path points lighting up in order. */
+@keyframes ra-blink { 50% { opacity: 0; } }
+@keyframes ra-twinkle { 50% { opacity: 0.25; } }
+@keyframes ra-light { from { opacity: 0.15; } to { opacity: 1; } }
+.reveal .ra-cursor { animation: ra-blink 1.1s steps(1) infinite; }
+.reveal .ra-stars circle { animation: ra-twinkle 3.2s ease-in-out infinite; }
+.reveal .ra-stars circle:nth-child(3n) { animation-delay: -1.1s; }
+.reveal .ra-stars circle:nth-child(3n + 1) { animation-delay: -2.2s; }
+.reveal .slides section.present .ra-nodes g {
+  animation: ra-light 0.6s ease-out both;
+  animation-delay: calc(var(--n) * 350ms + 300ms);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal .slides section.present .rank-bar,
+  .reveal .slides section.present .ra-nodes g,
+  .reveal .ra-cursor,
+  .reveal .ra-stars circle { animation: none; }
+}

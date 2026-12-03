@@ -1,0 +1,46 @@
+/* Full-screen image view, see lightbox.ts. Colors match the site's tokens in global.css. */
+.lightbox-target { cursor: zoom-in; }
+.lightbox-target:focus-visible { outline: 2px solid #3ddc97; outline-offset: 3px; }
+
+.lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  padding: 2.5rem 1rem 1rem;
+  background: #06090df2;
+  cursor: zoom-out;
+}
+.lightbox[hidden] { display: none; }
+.lightbox img {
+  max-width: 96vw;
+  max-height: calc(100vh - 6rem);
+  width: auto;
+  height: auto;
+  padding: 12px;
+  background: #fff;
+  border-radius: 8px;
+  box-shadow: 0 20px 60px #000a;
+}
+.lightbox-label {
+  margin: 0;
+  font: 600 1rem/1 'IBM Plex Mono', ui-monospace, monospace;
+  color: #3ddc97;
+}
+.lightbox-close {
+  position: absolute;
+  top: 0.5rem;
+  right: 0.75rem;
+  padding: 0 0.4rem;
+  font: 2rem/1 sans-serif;
+  color: #eaf0f5;
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+.lightbox-close:focus-visible { outline: 2px solid #3ddc97; }
+html.lightbox-open { overflow: hidden; }

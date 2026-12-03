@@ -96,6 +96,12 @@ const current = Astro.url.pathname.replace(/\/?$/, '/');
     </script>
 
     <script>
+      // Diagrams in the text (not the decorative photos) open full screen when clicked.
+      import { lightbox } from '../scripts/lightbox';
+      lightbox(".prose img:not([src*='/photo-'])");
+    </script>
+
+    <script>
       // Home page TL;DR tiles (see "Home page TL;DR tiles" in global.css).
       // - Scroll entrance: each group's tiles turn in and its numbers count up. Skipped when the
       //   visitor's system asks for reduced motion (e.g. Windows "Animation effects" off).

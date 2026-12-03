@@ -1,12 +1,40 @@
 ---
 // Presentation deck. Edit the slides in src/slides.md, not here.
-import slidesMarkdown from '../slides.md?raw';
+import slidesSource from '../slides.md?raw';
+import * as faIcons from '@fortawesome/free-solid-svg-icons';
+import fishbone from '../assets/fishbone-diagram.png';
+import fishboneMichelle from '../assets/fishbone-diagram-michelle.png';
+import reflectionArt from '../assets/reflection-art.svg?raw';
 import '@fontsource/ibm-plex-sans/400.css';
+import '@fontsource/ibm-plex-sans/400-italic.css';
 import '@fontsource/ibm-plex-sans/600.css';
 import '@fontsource/ibm-plex-mono/400.css';
 import '@fontsource/ibm-plex-mono/600.css';
 
 const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+
+/**
+ * Shortcodes in slides.md, swapped out at build time:
+ * - :fa-name:  a Font Awesome solid icon, e.g. :fa-user-graduate: (names as on fontawesome.com)
+ * - {{fishbone}}  URL of Liam's fishbone diagram image
+ * - {{fishbone-michelle}}  URL of Michelle's fishbone diagram image
+ * - {{reflection-art}}  the SVG artwork from src/assets/reflection-art.svg
+ */
+const faSvg = (name: string) => {
+  const key = 'fa' + name.replace(/(^|-)([a-z0-9])/g, (_, __, c: string) => c.toUpperCase());
+  const def = (faIcons as Record<string, any>)[key];
+  if (!def?.icon) throw new Error(`slides.md: unknown Font Awesome icon ":fa-${name}:"`);
+  const [w, h, , , path] = def.icon;
+  const d = Array.isArray(path) ? path.join(' ') : path;
+  return `<svg class="fa" viewBox="0 0 ${w} ${h}" aria-hidden="true"><path fill="currentColor" d="${d}"/></svg>`;
+};
+
+const slidesMarkdown = slidesSource
+  .replace(/:fa-([a-z0-9-]+):/g, (_, name: string) => faSvg(name))
+  .replace(/\{\{fishbone\}\}/g, fishbone.src)
+  .replace(/\{\{fishbone-michelle\}\}/g, fishboneMichelle.src)
+  // One line, so Markdown keeps it as a single raw HTML block.
+  .replace(/\{\{reflection-art\}\}/g, reflectionArt.replace(/<\?xml[^>]*>/, '').replace(/\s*\n\s*/g, ' ').trim());
 ---
 
 <!doctype html>
@@ -35,9 +63,43 @@ const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
       import 'reveal.js/reveal.css';
       import 'reveal.js/theme/black.css';
       import '../styles/slides.css';
+      import { lightbox } from '../scripts/lightbox';
 
-      const deck = new Reveal({ hash: true, slideNumber: 'c/t', plugins: [Markdown, Notes] });
-      deck.initialize();
+      const deck = new Reveal({
+        hash: true,
+        slideNumber: 'c/t',
+        width: 1280,
+        height: 720,
+        margin: 0.05,
+        plugins: [Markdown, Notes],
+      });
+
+      // Numbers marked data-count count up from 0 each time their slide is shown.
+      // The bar growth on the ranking slide is pure CSS (see slides.css).
+      const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const countUp = (slide: Element | undefined) => {
+        if (!slide || reduceMotion) return;
+        slide.querySelectorAll<HTMLElement>('[data-count]').forEach((el) => {
+          const target = Number(el.dataset.count);
+          const delay = Number(el.dataset.delay ?? 0);
+          const duration = 900;
+          el.textContent = '0';
+          const start = performance.now() + delay;
+          const tick = (now: number) => {
+            const t = Math.max(0, Math.min((now - start) / duration, 1));
+            el.textContent = String(Math.round(target * (1 - Math.pow(1 - t, 3))));
+            if (t < 1) requestAnimationFrame(tick);
+          };
+          requestAnimationFrame(tick);
+        });
+      };
+
+      deck.initialize().then(() => {
+        countUp(deck.getCurrentSlide());
+        // Fishbone diagrams open full screen when clicked (the markdown slides exist only after init).
+        lightbox('.reveal img.fishbone');
+      });
+      deck.on('slidechanged', (e: any) => countUp(e.currentSlide));
     </script>
 
   </body>
