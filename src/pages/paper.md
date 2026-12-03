@@ -327,21 +327,52 @@ Screenshot: BSides Seattle 2026._
 
 ### Survivorship bias
 
-_[Our interviewees mostly broke into the field successfully. Discuss how hearing mainly from people
-who made it skews what looks like it works.]_
+Most graduates who are willing to talk about their job search are people who eventually made it
+into IT or security work. Graduates who gave up after dozens of silent rejections are much harder
+to find and less eager to revisit a painful search. If we only look at what worked for people who
+got hired, ordinary steps like earning Security+ or attending a meetup can look like a guarantee
+when plenty of other applicants did the same steps and still got screened out.
 
 ### Other biases
 
-_[Discuss any other Module 02 biases that apply, e.g. in who we found to interview, which sources
-we chose, or how we scored the matrix.]_
+Several Module 02 biases also affect our evidence and scoring:
+
+- **Selection and convenience bias:** Our interviews came from personal networks, local Washington
+  contacts, and Bellevue College circles rather than a random national sample. Small-business
+  owners who quit public job boards or municipal staff pulling 60-hour weeks reflect real local
+  pressures, yet they do not speak for every employer.
+- **Confirmation bias:** As cybersecurity students watching our own classmates struggle to get
+  hired, it is easy to focus on data that blames employers and ignore real employer constraints. To
+  counter that, we actively checked employer-side problems like automated application floods,
+  training costs, and client security risks.
+- **Survey sponsor bias:** Much of our national data comes from ISC2 and ISACA, which are
+  professional organizations that sell memberships and certifications. Their reports are credible
+  industry benchmarks, yet they naturally frame workforce problems around formal credentials and
+  training budgets.
+- **Weighting subjectivity:** We weighted accessibility (×3) and track record (×3) higher than
+  cost (×2) and time (×2) because community college students cannot use pathways closed to
+  beginners. Someone switching careers with savings or an existing tech job might weight those
+  criteria differently.
+- **Self-reporting bias:** Both industry surveys and informal interviews rely on what people choose
+  to share. Hiring managers may understate how heavily automated filters screen out beginners, while
+  job seekers may downplay dead ends or plain luck when looking back on how they got hired.
 
 ### How these limit our conclusions
 
-_[Explain what the biases above mean for the decision matrix and our recommendations.]_
+Because of these biases, our decision matrix is a practical planning guide for Bellevue College
+students rather than a scientific prediction of who will get hired. Our local conversations act as
+a reality check on national surveys rather than proof of national hiring rates. That is also why
+we recommend combining low-cost, accessible steps instead of betting everything on one certificate
+or cold online applications.
 
 ## Findings and recommendations
 
-_[Summarize the root causes and the recommended pathways.]_
+The entry-level cybersecurity paradox is not caused by a lack of student effort. Tight budgets,
+4–9 months of beginner training time, unrealistic credential demands on junior postings, AI taking
+over early-level work, poor job classification on state career sites, and floods of fake online
+applications have pushed employers away from open entry-level hiring. Fixing the gap takes changes
+on both sides: employers must lower the cost and risk of hiring beginners, and students must
+combine general IT work, one recognized certification, hands-on proof, and local referrals.
 
 ### Solutions
 
