@@ -61,19 +61,23 @@ We used four methods from the course, in order, so that each step builds on the 
 Together they move from **Problem → Idea Generation → Analysis → Decision → Reflection**.
 
 1. **Root-cause analysis (Problem).** After writing the problem statement, we each drew a fishbone
-   diagram to sort the possible causes into six categories. Liam's used AI shift, Screening,
-   Demand data, Access, Funding, and Requirements; Michelle's used employer hiring practices,
-   mentorship and training, tech and AI disruption, macroeconomic conditions, labor market
-   dynamics, and professional access. The category tags in the 5 Whys below follow Liam's. We then ran a 5 Whys chain to follow the main cause down to
-   its root, backing each answer with survey data. This step makes sure we are solving the real
-   problem and not just a symptom of it.
-2. **Divergent thinking (Idea Generation).** Next we brainstormed every pathway into the field we
-   could find, from networking and apprenticeships to home labs and internal transfers. In this
-   step we held off on judging ideas so that unusual options would not be thrown out too early.
-3. **Convergent thinking (Analysis and Decision).** We then narrowed the list with a weighted
-   decision matrix. Each pathway was scored from 1 to 5 on cost, time, accessibility, and track
-   record (how often it has led to a first security job), and each score was multiplied by the
-   weight of its criterion. The pathways with the highest totals became our recommendations.
+   diagram to sort the possible causes into six categories. Liam's used AI shift, Screening, Demand
+   data, Access, Funding, and Requirements; Michelle's used employer hiring practices, mentorship
+   and training, tech and AI disruption, macroeconomic conditions, labor market dynamics, and
+   professional access. We then merged both diagrams into one combined map, with the category tags
+   in the 5 Whys below following Liam's six labels. We ran a 5 Whys chain and checked each step
+   against survey data using inductive and deductive reasoning so we solved the real problem
+   instead of a symptom.
+2. **Divergent and lateral thinking (Idea Generation).** Next we brainstormed every pathway into
+   the field we could find, from networking and apprenticeships to home labs and internal transfers.
+   In this step we used lateral thinking and held off on judging ideas so that unusual options
+   would not be thrown out too early.
+3. **Convergent thinking and logical reasoning (Analysis and Decision).** We then narrowed the list
+   with a weighted decision matrix. Each pathway was scored from 1 to 5 on cost, time,
+   accessibility, and track record (how often it has led to a first security job), and each score
+   was multiplied by the weight of its criterion. We used logical reasoning to compare which
+   combinations best fit the evidence, and the pathways with the highest totals became our
+   recommendations.
 4. **Bias check (Reflection).** Finally, we looked back at our own process for the biases covered
    in Module 02, especially survivorship bias, since graduates who landed jobs may be easier to
    reach and more willing to talk than those still looking. This step shows where our conclusions
@@ -82,20 +86,21 @@ Together they move from **Problem → Idea Generation → Analysis → Decision 
 **Data sources.** Most of our numbers come from industry workforce research: ISC2's yearly
 Cybersecurity Workforce Studies and related reports on hiring, early-career staff, and AI
 adoption; ISACA's _State of Cybersecurity_ survey; and Lightcast's labor-market data on how many
-workers are available for jobs that ask for experience. We also used CyberSeek and the U.S. Bureau
-of Labor Statistics for job market and pay data, and the White House's report on the Federal
-Cybersecurity Apprenticeship Sprint as an example of a pathway in practice. All sources are listed
-on the [Sources](/sources/) page.
+workers are available for jobs that ask for experience. We also used CyberSeek [@cyberseek] and
+the U.S. Bureau of Labor Statistics [@bls_infosec_analysts] for job market and pay data, and the
+White House's report on the Federal Cybersecurity Apprenticeship Sprint as an example of a pathway
+in practice. All sources are listed on the [Sources](/sources/) page.
 
-### Interviews with Bellevue College graduates
+### Interviews with graduates, employers, and industry insiders
 
 Surveys tell us what is happening across the industry, but not what happens to graduates of our
-own program. To fill that gap, we interviewed graduates of the Bellevue College cybersecurity
-program, asking each the same five questions about their starting point, career path, what helped
-them get hired, and how well the program prepared them. Their answers let us check the survey
-findings against real experience and fed into the "track record" criterion in the decision matrix.
-Who we talked to, the full question list, and how we used the answers are on the
-[Interviews](/interviews/) page.
+own program or what local employers and insiders run into on the hiring side. To fill that gap, we
+combined interviews with graduates of the Bellevue College cybersecurity program (asking each the
+same five questions about their starting point, career path, what helped them get hired, and how
+well the program prepared them) with five informal conversations with employers, managers, and
+public-sector insiders. Their answers let us check the survey findings against real experience and
+fed into the "track record" criterion in the decision matrix. Who we talked to, the full question
+list, and how we used the answers are on the [Interviews](/interviews/) page.
 
 ## Root-cause analysis
 
@@ -114,36 +119,56 @@ Who we talked to, the full question list, and how we used the answers are on the
 _Contributing causes of the entry-level paradox, each sorted into six categories. Figures in
 Michelle's diagram are from ISC2's 2025 workforce study_ [@isc2_workforce_2025].
 
+#### Combined team fishbone diagram
+
+![Combined fishbone diagram with six cause categories (AI shift, Screening, Demand data, Access, Funding, Requirements) merging both Module 06 analyses and field interviews into the agreed U.S. graduate entry-level hiring problem.](../assets/fishbone-diagram-combined.png)
+
+_Combined root-cause map unifying both Module 06 diagrams, 2025 workforce data, and field
+interview findings._
+
 ### 5 Whys
 
-1. **Why can't qualified beginners get hired?** Few entry roles exist. 31% of survey participants
-   said their security teams had no entry-level professionals, and hiring managers (62% of whom had
-   open roles) were focusing on mid- to advanced-level hires [@isc2_employers_act_2024].
-   _(Funding, Requirements)_
-2. **Why are there so few entry roles?** Teams are budget-constrained. 39% of participants named a
-   lack of budget as the top reason for cybersecurity staff shortages, and 38% had experienced
-   hiring freezes [@isc2_employers_act_2024]. _(Funding)_
+1. **Why can't qualified beginners get hired?** Few entry roles exist. In ISC2's 2024 study, 31% of
+   survey participants said their security teams had no entry-level professionals, and hiring
+   managers (62% of whom had open roles) focused on mid- to advanced-level hires
+   [@isc2_employers_act_2024]. By 2025, entry- and junior-level staff made up just 5% of the
+   active security workforce, compared with 39% mid-to-senior staff and over 50% managers or
+   executives [@isc2_workforce_2025]. _(Funding, Requirements)_
+2. **Why are there so few entry roles?** Teams are short on budget. In 2024, 39% of participants
+   named lack of budget as the top reason for shortages, and 38% had experienced hiring freezes
+   [@isc2_employers_act_2024]. In 2025, 36% of security teams faced budget cuts, 24% had layoffs,
+   and 49% of large companies (10,000+ staff) kept hiring freezes in place
+   [@isc2_workforce_2025]. _(Funding)_
 3. **Why does budget pressure fall on beginners?** Beginners take time and money to train. 56% of
-   hiring managers said entry-level staff typically need 4–9 months of training to handle tasks
-   independently, and 45% spent $1,000–$4,999 to train each one [@isc2_early_career_2025]. 58% were
-   concerned about attrition among entry- and junior-level staff [@isc2_hiring_trends_2025], and 52%
-   of practitioners expect AI to reduce the need for entry-level staff [@isc2_ai_adoption_2025].
-   _(Funding, AI shift)_
-4. **Why don't employers train beginners anyway?** Fewer are trying. Just 29% of enterprises
-   trained non-security staff to move into security roles, compared with 41% the year before
-   [@isaca_state_2025]. The "shortage" story suggests talent can be bought ready-made.
-   _(Demand data)_
-5. **Why does that story persist?** The most-cited number, the 4.8 million "gap," is "not an
-   estimate of current job openings" but the difference between the staff organizations say they
-   need and the staff available [@isc2_employers_act_2024]. It hides that the real scarcity is
-   experience: U.S. jobs asking for 2+ years of experience had only 77% of the workers they needed
-   [@lightcast_q2_2024]. _(Demand data)_
+   hiring managers said entry-level staff need 4–9 months of training to work on their own, and
+   45% spent $1,000–$4,999 to train each one [@isc2_early_career_2025]. 58% worried about junior
+   staff leaving [@isc2_hiring_trends_2025], and 47% of practitioners felt overwhelmed by daily
+   workloads [@isc2_workforce_2025]. Instead of training beginners, companies outsourced work (20%),
+   used third-party providers (19%), or hired contractors (17%) [@isc2_workforce_2025]. Meanwhile,
+   52% expect AI to reduce the need for entry-level staff [@isc2_ai_adoption_2025], with 40%
+   already automating Tier-1 alert sorting and log checks [@isc2_workforce_2025].
+   _(Funding, AI shift, Access)_
+4. **Why don't employers train beginners anyway?** Fewer are trying, and most hire from general IT
+   jobs rather than school programs. Only 29% of companies trained non-security staff for security
+   roles in 2025, down from 41% the year before [@isaca_state_2025], and 25% lacked the time or
+   resources to train staff [@isc2_workforce_2025]. Across the field, 56% entered through an IT
+   job while only 10% came straight from cybersecurity education [@isc2_workforce_2025].
+   _(Demand data, Access)_
+5. **Why does that story persist?** The 4.8 million "gap" is "not an estimate of current job
+   openings" but the difference between the staff organizations say they need and the staff
+   available [@isc2_employers_act_2024]. It hides that the real scarcity is experience: U.S. jobs
+   asking for 2+ years of experience had only 77% of the workers they needed [@lightcast_q2_2024].
+   Poor job indexing makes this worse: state tools like O*NET OnLine and Career Bridge still lump
+   security roles under generic "IT" or "Computer Science" labels instead of listing cybersecurity
+   as its own career field, so HR teams and employers often misclassify what they actually need.
+   _(Demand data, Requirements)_
 
 ## Divergent thinking: pathways into the field
 
 In this step we listed every way into the field we could think of, without judging whether each
-one was realistic. The goal was quantity: obvious routes sit next to unusual ones, and the decision
-matrix below narrows them down.
+one was realistic. We used divergent thinking for volume and lateral thinking to look beyond
+standard job boards, placing obvious routes next to less common ones before narrowing them down in
+the decision matrix below.
 
 ### Already available to Bellevue College students
 
@@ -154,14 +179,15 @@ Photo: Unsplash._
 
 These are the options closest to hand for our classmates, so we list them first.
 
-- **[PISCES](https://pisces-intl.org/) SOC program:** open to every Bellevue College cybersecurity major. Students work as
-  unpaid analysts for a non-profit security operations center (SOC), using real SOC tools such as
-  Elasticsearch, OpenSearch, and Kibana, and real network monitoring logs from Suricata and
-  Malcolm. It is the easiest option for students to reach, and it gives them actual SOC
-  experience to put on a résumé.
+- **[PISCES](https://pisces-intl.org/) Security Operations Center (SOC) program:** open to every
+  Bellevue College cybersecurity major. Students work as unpaid analysts for a non-profit security
+  operations center, using real monitoring tools such as Elasticsearch, OpenSearch, and Kibana,
+  along with real network traffic logs from Suricata and Malcolm. It is the easiest option for
+  students to reach, and it gives them real SOC experience to put on a resume.
 - **Internships and jobs shared by department heads:** program leaders such as Evan Drake pass
-  along internship and job openings to students. These are strong entry points for students who
-  have the time to take them on, and who qualify, while still at BC or right at graduation.
+  along internship and job openings directly to students. These are strong entry points for
+  students who have the time to take them on, and who qualify, while still at Bellevue College or
+  right at graduation.
 - **On-campus IT jobs:** student help desk, lab assistant, or tutoring roles in IT courses.
 - **Instructors and classmates as contacts:** asking faculty for introductions, and staying in
   touch with classmates who get hired first.
@@ -170,17 +196,25 @@ These are the options closest to hand for our classmates, so we list them first.
 
 - Help desk or IT support role, then moving into security
 - Network technician or system administrator role
-- Taking on security tasks inside a current IT job (patching, access reviews, phishing reports)
-- Internal transfer from IT or another team into the security team
-- Managed service provider (MSP) jobs, where one technician covers many small clients
+- Taking on security tasks inside a current IT job (patching systems, reviewing user access, and
+  handling phishing reports)
+- Internal transfer from IT or another department into the security team
+- Managed service provider (MSP) jobs, where one technician supports security and IT for many
+  small businesses at once
 
-### Through credentials and education
+### Through credentials, degrees, and career-mapping tools
 
-- Entry-level certifications such as CompTIA Security+, ISC2 CC, or CySA+
+- Entry-level certifications such as CompTIA Security+, ISC2 Certified in Cybersecurity (CC), or
+  CySA+
 - Vendor certifications (Microsoft, AWS, Cisco, Splunk)
 - Bellevue College's associate and bachelor's cybersecurity degrees
-- Transferring to a four-year school or a scholarship program such as CyberCorps SFS
-- Bootcamps and free online training (Google certificate, TryHackMe, Hack The Box)
+- Transferring to a four-year school or a scholarship program such as CyberCorps Scholarship for
+  Service (SFS)
+- Bootcamps and free online training (Google Cybersecurity Certificate, TryHackMe, Hack The Box)
+- Career-mapping tools such as [CyberSeek](https://www.cyberseek.org/) and
+  [O*NET OnLine](https://www.onetonline.org/) to match specific target roles (such as security
+  analyst, incident responder, or compliance analyst) instead of applying broadly to every
+  "cybersecurity" posting
 
 ### Through hands-on proof
 
@@ -189,34 +223,42 @@ These are the options closest to hand for our classmates, so we list them first.
 - The [Collegiate Cyber Defense Competition (CCDC)](https://www.ccdc.io/), including its regional
   round for our area, the [Pacific Rim CCDC (PRCCDC)](https://prccdc.com/)
 - A home lab, with write-ups posted to a portfolio or GitHub
-- Bug bounty programs
+- Bug bounty programs (getting paid or credited to find and report real software flaws)
 - Contributing to open-source security tools
 
-### Through people
+### Through people and local word-of-mouth
 
-- Networking and referrals from people already in the field
-- Local groups and conferences: ISSA, OWASP, BSides Seattle, DEF CON groups, WiCyS
+- Networking and referrals from people already in the field, which is essential when small firms
+  stop posting jobs online to avoid automated application floods
+- Local groups and conferences: ISSA, OWASP, BSides Seattle, DEF CON groups, and Women in
+  CyberSecurity (WiCyS)
 - Mentorship programs
-- LinkedIn outreach and informational interviews
+- LinkedIn outreach and informational interviews (short conversations to learn how a role works,
+  not to ask for a job on the spot)
 
-### Through structured programs
+### Through structured and regional Washington programs
 
 - Registered apprenticeships, such as Apprenti in the Seattle area
+- [WorkSource Seattle-King County](https://www.worksourceskc.org/) and Washington's
+  [Career Bridge](https://careerbridge.wa.gov/) for local job placement, paid training programs,
+  and apprenticeship grants (note: tools like Career Bridge and O*NET OnLine do not list
+  cybersecurity as its own career category, so students and workforce counselors must search under
+  general "IT," "Computer Science," or "Information Security Analysts")
 - Internships and co-ops
-- Government and public sector jobs (city, county, state, federal)
-- Defense contractors that need Security+ for DoD roles
+- Government and public-sector jobs (city, county, state, federal)
+- Defense contractors that require Security+ for Department of Defense (DoD) roles
 - Military service in a cyber role
 
-### Unconventional routes
+### Less common and lateral routes
 
-- Volunteering to handle security for a non-profit, church, or small business
+- Volunteering to handle basic security setup for a non-profit, church, or small local business
 - Freelance IT and security setup for local small businesses
 - Moving from a nearby field (compliance, audit, fraud, legal, or physical security) into
-  governance, risk, and compliance (GRC) roles
+  Governance, Risk, and Compliance (GRC), the rules and auditing side of cybersecurity
 - Security awareness training or technical writing roles
 - Starting at a security vendor in sales engineering or customer support
-- Teaching or TA work in IT courses
-- Creating security content (blog, YouTube, or a newsletter) to build a public reputation
+- Teaching or teacher-assistant work in IT courses
+- Creating security content (blog, YouTube, or a newsletter) to build a public track record
 - Taking a security role in an industry that struggles to hire, such as healthcare, utilities,
   or local government
 
@@ -303,24 +345,29 @@ _[Summarize the root causes and the recommended pathways.]_
 
 ### Solutions
 
-1. **Make building experience cheaper:** Apprenticeships are a longstanding solution to shortages
-   of experienced workers. IT and cybersecurity jobs are usually seen as traditional tech roles,
-   even though they have more in common with the trades. Apprenticeships can make getting
-   experience easier for beginners and lower the cost of hiring skilled workers by increasing how
-   many are available. For example in 2022, the Federal Cybersecurity Apprenticeship Sprint led to
-   over 7,000 apprentices being hired [@whitehouse_apprenticeship_2022].
-   _(Funding, Requirements, Access)_
-2. **Fix entry-level postings and screening filters:** Many cybersecurity positions posted require
-   CISSP or CISA certifications, which are out of reach for beginners since both require about five
-   years of experience [@isc2_hiring_trends_2025]. Despite this, many hiring managers still end up
-   considering applicants who do not meet those high standards [@isc2_hiring_trends_2025]. Job
-   postings should be updated to reflect the skill level employers actually accept.
+1. **Make building experience cheaper and protect mentoring time:** Apprenticeships are a
+   longstanding solution to shortages of experienced workers. IT and cybersecurity jobs are usually
+   seen as traditional tech roles, even though they have more in common with the trades. Paid
+   apprenticeships backed by colleges, employers, and state or federal grants can lower the cost of
+   hiring beginners and set aside protected mentoring hours so overloaded senior staff (47%
+   reporting heavy workloads) can train new hires without falling behind. For example, in 2022 the
+   Federal Cybersecurity Apprenticeship Sprint led to over 7,000 apprentices being hired
+   [@whitehouse_apprenticeship_2022]. _(Funding, Requirements, Access)_
+2. **Fix entry-level postings and automated resume filters:** Many cybersecurity positions posted
+   require CISSP or CISA certifications, which are out of reach for beginners since both require
+   about five years of experience [@isc2_hiring_trends_2025]. Despite this, many hiring managers
+   still end up considering applicants who do not meet those high standards
+   [@isc2_hiring_trends_2025]. Job postings should be updated to reflect the skill level employers
+   actually accept, and automated resume filters should look for hands-on lab work, basic
+   scripting, and entry certifications instead of auto-rejecting anyone without a prior IT title.
    _(Requirements, Screening)_
-3. **Solutions for students:** Get an IT-related job (help desk, network technician), lean into
-   security-related tasks if available, get one well-recognized certification like CompTIA
-   Security+, build hands-on proof (a portfolio, competitions, a home lab) and participate in local
-   networking as much as possible (visit conferences, job fairs, etc.).
-   _(Access, AI shift, Screening)_
+3. **Train students to work alongside AI tools and combine pathways:** Programs and employers
+   should teach new analysts how to check and supervise AI-driven alert tools (such as in PISCES
+   SOC labs) rather than treating AI as a simple replacement for junior staff. For students, get an
+   IT-related job (help desk, network technician), lean into security-related tasks if available,
+   get one well-recognized certification like CompTIA Security+, build hands-on proof (a
+   portfolio, competitions, a home lab), and participate in local networking as much as possible
+   (visit conferences, job fairs, and meetups). _(Access, AI shift, Screening)_
 
 ## References
 
