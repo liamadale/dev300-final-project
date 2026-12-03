@@ -205,7 +205,7 @@ If asked why apprenticeships ranked low in our matrix: slots are scarce, so few 
 </div>
 
 Note:
-Each of us presents our own bias here. [Finish this slide once the paper's bias check is written.]
+Each of us presents our own bias here.
 
 ---
 
@@ -221,7 +221,11 @@ Each of us presents our own bias here. [Finish this slide once the paper's bias 
 <li>Siloed at the beginning of the quarter, collaborated better towards the end.</li>
 <li>Both of us were very responsive. However, text communication sometimes muddied inflection.</li>
 </ul></div>
-<div class="write-in"><p class="who">:fa-pen: Michelle</p><p>Combining both Fishbones and running the 5 Whys shifted me from blaming hiring tools to seeing employer constraints too. I am shifting my search from mass applications to networking, word of mouth, and portfolio proof.</p></div>
+<div class="write-in"><p class="who">:fa-pen: Michelle</p><ul>
+<li><strong>Slowing down assumptions:</strong> Applying each course method alongside research and interviews shifted me from blaming hiring tools to seeing employer constraints, bot floods, and training costs.</li>
+<li><strong>Checking biases and evidence:</strong> Running the Bias Check and verifying sources taught me to question my own assumptions before jumping to conclusions.</li>
+<li><strong>Learning through teamwork:</strong> Working independently first, then leapfrogging milestones and reviewing each other's work kept us learning together without copying and pasting or duplicating effort.</li>
+</ul></div>
 </div>
 </div>
 <p class="deck-foot">:fa-book: Full sources: liamadale.github.io/dev300-final-project/sources/</p>
