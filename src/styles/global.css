@@ -8,17 +8,19 @@
 /* ---------- Theme tokens ---------- */
 :root {
   color-scheme: dark;
-  --bg: #0a0e13;
-  --surface: #10161e;
-  --surface-2: #151d27;
+  --bg: #06090d;
+  --surface: #0e141b;
+  --surface-2: #131a23;
   --border: #213040;
-  --text: #d5dde6;
-  --muted: #8797a8;
+  --text: #eaf0f5;          /* 17:1 on --bg */
+  --muted: #a9b6c4;         /* 9.7:1 on --bg */
   --accent: #3ddc97;        /* terminal green */
   --accent-dim: #3ddc9726;
   --accent-2: #5cc8f0;      /* link cyan */
   --warn: #f2b84b;
-  --grid: #3ddc970a;
+  --grid: #3ddc9712;        /* a little brighter than before, since the mask fades it out */
+  --glow-1: #3ddc9714;      /* top-left corner glow (green) */
+  --glow-2: #5cc8f012;      /* bottom-right corner glow (cyan) */
 
   --font-sans: 'IBM Plex Sans', system-ui, sans-serif;
   --font-mono: 'IBM Plex Mono', ui-monospace, Consolas, monospace;
@@ -33,15 +35,40 @@ html { -webkit-text-size-adjust: 100%; }
 body {
   margin: 0;
   background-color: var(--bg);
-  background-image:
-    linear-gradient(var(--grid) 1px, transparent 1px),
-    linear-gradient(90deg, var(--grid) 1px, transparent 1px);
-  background-size: 32px 32px;
   color: var(--text);
   font: 400 1.0625rem/1.7 var(--font-sans);
   min-height: 100vh;
   display: flex;
   flex-direction: column;
+}
+
+/* Background: two fixed layers behind everything, painted once (no animation).
+   ::before = corner glows + film grain; ::after = grid that fades out from the top centre.
+   z-index -2 keeps them under the -1 citation highlight on the Sources page. */
+body::before,
+body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: -2;
+  pointer-events: none;
+}
+
+body::before {
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0.05 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),
+    radial-gradient(60rem 40rem at 0% 0%, var(--glow-1), transparent 70%),
+    radial-gradient(55rem 40rem at 100% 100%, var(--glow-2), transparent 70%);
+  background-size: 160px 160px, auto, auto;
+}
+
+body::after {
+  background-image:
+    linear-gradient(var(--grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+  background-size: 32px 32px;
+  -webkit-mask-image: radial-gradient(ellipse 85% 75% at 50% 15%, #000 30%, transparent 100%);
+          mask-image: radial-gradient(ellipse 85% 75% at 50% 15%, #000 30%, transparent 100%);
 }
 
 ::selection { background: var(--accent); color: var(--bg); }
@@ -485,6 +512,7 @@ main.wide { max-width: 72rem; }
     --text: #111; --muted: #444; --accent: #111; --accent-2: #111; --warn: #111;
   }
   body { background: #fff; font-size: 11pt; }
+  body::before, body::after { display: none; }
   .banner, .site-header, .site-footer, .toc-wrap { display: none; }
   .with-toc { display: block; }
   .prose strong { color: #000; }
