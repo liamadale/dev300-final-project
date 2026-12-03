@@ -56,7 +56,7 @@ The 4.8 million "gap" comes from ISC2's 2024 workforce study (ISC2, 2024a). The 
 <div class="proc"><span class="proc-n">04</span>:fa-flag-checkered:<b>Decision</b><em>Recommendations</em><span>For students and employers</span></div>
 <div class="proc"><span class="proc-n">05</span>:fa-eye:<b>Reflection</b><em>Bias check</em><span>What could skew our results</span></div>
 </div>
-<p class="process-foot">:fa-database: Evidence: ISC2, ISACA and Lightcast workforce research, plus interviews with Bellevue College graduates</p>
+<p class="process-foot">:fa-database: Evidence: ISC2, ISACA and Lightcast workforce research, plus interviews with Bellevue College graduates, employers, and industry insiders</p>
 
 Note:
 Four methods from the course, in order, each building on the one before: root-cause analysis (fishbone and 5 Whys), divergent thinking, convergent thinking with a weighted decision matrix, and a bias check from Module 02.
@@ -200,8 +200,8 @@ If asked why apprenticeships ranked low in our matrix: slots are scarce, so few 
 
 <div class="bias-main">:fa-eye-slash:<span><b>Survivorship bias:</b> graduates who landed jobs may be easier to reach and more willing to talk than those still looking, so what "worked" may look more reliable than it is.</span></div>
 <div class="write-ins">
-<div class="write-in"><p class="who">:fa-pen: Liam</p><p class="placeholder">I spent a lot of time participating in extracurricular activities. I will favor them more than other options, which might provide a distorted view.</p></div>
-<div class="write-in"><p class="who">:fa-pen: Michelle</p><p class="placeholder">[A bias Michelle noticed in our process, and how it limits our conclusions]</p></div>
+<div class="write-in"><p class="who">:fa-pen: Liam</p><p>I spent a lot of time participating in extracurricular activities. I will favor them more than other options, which might provide a distorted view.</p></div>
+<div class="write-in"><p class="who">:fa-pen: Michelle</p><p><strong>Self-reporting and selection bias:</strong> local contacts and informal interviews reveal real hiring friction, yet they act as a reality check rather than proof of national hiring rates.</p></div>
 </div>
 
 Note:
@@ -221,7 +221,7 @@ Each of us presents our own bias here. [Finish this slide once the paper's bias 
 <li>Siloed at the beginning of the quarter, collaborated better towards the end.</li>
 <li>Both of us were very responsive. However, text communication sometimes muddied inflection.</li>
 </ul></div>
-<div class="write-in"><p class="who">:fa-pen: Michelle</p><p class="placeholder">[Your experience this quarter and building this project]</p></div>
+<div class="write-in"><p class="who">:fa-pen: Michelle</p><p>Combining both Fishbones and running the 5 Whys shifted me from blaming hiring tools to seeing employer constraints too. I am shifting my search from mass applications to networking, word of mouth, and portfolio proof.</p></div>
 </div>
 </div>
 <p class="deck-foot">:fa-book: Full sources: liamadale.github.io/dev300-final-project/sources/</p>
