@@ -449,8 +449,8 @@ When I started my Bachelor of Applied Science (BAS) in Cybersecurity, school and
 
 ### Liam Dale
 
-_[To be completed by Liam Dale.]_
+I think this project went well, I feel that I may have rushed a bit of it. Especially considering our differences in the problem statement that had to get addressed. I find that I learned some more skills when it comes to properly communicating and pushing this project out of the door. I could have done a better job at providing more time and space to let our ideas get thoroughly tested, but overall I feel that we provided a useful paper and recording for students who are still attending Bellevue College, which was the ultimate goal.
 
 ## Appendix C: Interview Questionnaires
 
-Before conducting field conversations, we built a full exploratory question bank covering Bellevue College graduates, general employers, small-business owners, security leaders, and working professionals. Each conversation drew on the subset of questions relevant to that person's role, and the complete unanswered question bank is published on the [Interview Questionnaires](/questionnaires/) page alongside our redacted field notes on [Interviews](/interviews/).
+Before conducting field conversations, we built a full exploratory question bank covering Bellevue College graduates, general employers, small-business owners, security leaders, and working professionals. Each conversation drew on the subset of questions relevant to that person's role, and our redacted field notes are published on [Interviews](/interviews/).
