@@ -14,12 +14,23 @@ Example: [@isc2_workforce_2024] or [@bls_infosec_analysts; @cyberseek].
 The reference list appears where [^ref] is, at the bottom of the page.
 -->
 
-## Problem statement
+Public workforce reports and academic recruiting messages routinely describe cybersecurity as a
+field facing an acute labor shortage. In 2024, ISC2 estimated a global gap of 4.8 million
+security professionals [@isc2_workforce_2024], and its 2025 study found that skill gaps now
+outpace raw staffing shortages [@securityinfowatch_2025]. Yet graduates entering the U.S. job
+market face a sharp contradiction: genuine entry-level positions are scarce, and many degree
+holders cannot secure a first security role.
 
-Cybersecurity is regularly described as a field with a massive worker shortage. ISC2's 2024
-Cybersecurity Workforce Study estimated a global gap of 4.8 million professionals
-[@isc2_workforce_2024], and ISC2's 2025 study shifted its focus to gaps in specific skills rather
-than headcount [@securityinfowatch_2025].
+This paper examines the systemic causes behind that entry-level paradox and evaluates realistic
+pathways into the field for U.S. community college and university graduates. Combining national
+workforce data, structured problem-solving methods, and seven field interviews with graduates
+and employers, our research shows that the hiring gap is driven by tight budgets, onboarding risk,
+and broken screening practices rather than a lack of student ability. Closing this gap requires
+action on both sides: employers must lower the cost and risk of training beginners, while
+graduates must move beyond cold online applications toward combined pathways built on general IT
+work, verifiable hands-on proof, and local networks.
+
+## Problem statement
 
 > **Problem statement:** Students at U.S. community colleges and universities preparing for
 > cybersecurity careers are told the field is short millions of workers, yet when they apply to
@@ -367,12 +378,8 @@ or cold online applications.
 
 ## Findings and recommendations
 
-The entry-level cybersecurity paradox is not caused by a lack of student effort. Tight budgets,
-4–9 months of beginner training time, unrealistic credential demands on junior postings, AI taking
-over early-level work, poor job classification on state career sites, and floods of fake online
-applications have pushed employers away from open entry-level hiring. Fixing the gap takes changes
-on both sides: employers must lower the cost and risk of hiring beginners, and students must
-combine general IT work, one recognized certification, hands-on proof, and local referrals.
+Our root-cause analysis and decision matrix point to three coordinated actions for employers,
+educators, and students:
 
 ### Solutions
 
@@ -399,6 +406,18 @@ combine general IT work, one recognized certification, hands-on proof, and local
    get one well-recognized certification like CompTIA Security+, build hands-on proof (a
    portfolio, competitions, a home lab), and participate in local networking as much as possible
    (visit conferences, job fairs, and meetups). _(Access, AI shift, Screening)_
+
+## Conclusion
+
+The entry-level cybersecurity hiring gap is driven by employer training costs, onboarding risk,
+automated resume filters, and floods of fake online applications. Combining national workforce
+data with seven local interviews confirms that no single credential or cold online application
+reliably opens the first door. For Bellevue College students and peers entering the field, the
+most dependable strategy is stacking paid general IT experience, verifiable hands-on practice such
+as the PISCES SOC program or home labs, one respected certification, and local referrals. At the
+same time, lasting industry progress depends on employers and educators expanding paid
+apprenticeships, protecting senior mentoring time, and aligning entry-level job postings with
+actual beginner capabilities.
 
 ## References
 
