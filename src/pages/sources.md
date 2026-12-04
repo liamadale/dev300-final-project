@@ -18,6 +18,12 @@ noCite:
   - '@isaca_state_2025'
   - '@lightcast_q2_2024'
   - '@whitehouse_apprenticeship_2022'
+  - '@bcg_gcf_2024'
+  - '@bouchrika_2026'
+  - '@holland_knight_2025'
+  - '@onet_online_2024'
+  - '@career_bridge_wa'
+  - '@worksourceskc_2023'
 ---
 
 Every source in `references.bib`, formatted in APA style.

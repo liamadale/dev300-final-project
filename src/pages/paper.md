@@ -97,10 +97,13 @@ Together they move from **Problem → Idea Generation → Analysis → Decision 
 **Data sources.** Most of our numbers come from industry workforce research: ISC2's yearly
 Cybersecurity Workforce Studies and related reports on hiring, early-career staff, and AI
 adoption; ISACA's _State of Cybersecurity_ survey; and Lightcast's labor-market data on how many
-workers are available for jobs that ask for experience. We also used CyberSeek [@cyberseek] and
-the U.S. Bureau of Labor Statistics [@bls_infosec_analysts] for job market and pay data, and the
-White House's report on the Federal Cybersecurity Apprenticeship Sprint as an example of a pathway
-in practice. All sources are listed on the [Sources](/sources/) page.
+workers are available for jobs that ask for experience. An independent Boston Consulting Group
+and Global Cybersecurity Forum report similarly found that only 72% of cybersecurity roles are
+filled globally despite nearly $200 billion in annual spending [@bcg_gcf_2024]. We also used
+CyberSeek [@cyberseek] and the U.S. Bureau of Labor Statistics [@bls_infosec_analysts] for job
+market and pay data, and the White House's report on the Federal Cybersecurity Apprenticeship
+Sprint as an example of a pathway in practice. All sources are listed on the [Sources](/sources/)
+page.
 
 ### Interviews with graduates, employers, and industry insiders
 
@@ -150,20 +153,23 @@ interview findings._
    [@isc2_employers_act_2024]. In 2025, 36% of security teams faced budget cuts, 24% had layoffs,
    and 49% of large companies (10,000+ staff) kept hiring freezes in place
    [@isc2_workforce_2025]. _(Funding)_
-3. **Why does budget pressure fall on beginners?** Beginners take time and money to train. 56% of
-   hiring managers said entry-level staff need 4–9 months of training to work on their own, and
-   45% spent $1,000–$4,999 to train each one [@isc2_early_career_2025]. 58% worried about junior
-   staff leaving [@isc2_hiring_trends_2025], and 47% of practitioners felt overwhelmed by daily
-   workloads [@isc2_workforce_2025]. Instead of training beginners, companies outsourced work (20%),
-   used third-party providers (19%), or hired contractors (17%) [@isc2_workforce_2025]. Meanwhile,
-   52% expect AI to reduce the need for entry-level staff [@isc2_ai_adoption_2025], with 40%
-   already automating Tier-1 alert sorting and log checks [@isc2_workforce_2025].
+3. **Why does budget pressure fall on beginners?** Beginners take time and money to train. In
+   ISC2's early-career research, 56% of hiring managers said entry-level staff need 4–9 months of
+   training to work on their own, and 45% spent $1,000–$4,999 to train each one
+   [@isc2_early_career_2025]. Nearly three in five (58%) worried about junior staff leaving
+   [@isc2_hiring_trends_2025]. At the same time, 47% of practitioners felt overwhelmed by daily
+   workloads, so instead of training beginners, companies outsourced work (20%), used third-party
+   providers (19%), or hired contractors (17%), while 40% already automated Tier-1 alert sorting
+   and log checks [@isc2_workforce_2025]. Looking ahead, 52% expect AI to reduce the need for
+   entry-level staff [@isc2_ai_adoption_2025].
    _(Funding, AI shift, Access)_
 4. **Why don't employers train beginners anyway?** Fewer are trying, and most hire from general IT
    jobs rather than school programs. Only 29% of companies trained non-security staff for security
-   roles in 2025, down from 41% the year before [@isaca_state_2025], and 25% lacked the time or
-   resources to train staff [@isc2_workforce_2025]. Across the field, 56% entered through an IT
-   job while only 10% came straight from cybersecurity education [@isc2_workforce_2025].
+   roles in 2025, down from 41% the year before [@isaca_state_2025]. In ISC2's 2025 workforce
+   study, 25% of teams lacked the time or resources to train staff, and across the field 56%
+   entered through an IT job while only 10% came straight from cybersecurity education
+   [@isc2_workforce_2025]. Meanwhile, cybersecurity degree completions surged 35% over five years
+   [@bouchrika_2026], increasing competition for the small pool of entry-level openings.
    _(Demand data, Access)_
 5. **Why does that story persist?** The 4.8 million "gap" is "not an estimate of current job
    openings" but the difference between the staff organizations say they need and the staff
@@ -222,8 +228,8 @@ These are the options closest to hand for our classmates, so we list them first.
 - Transferring to a four-year school or a scholarship program such as CyberCorps Scholarship for
   Service (SFS)
 - Bootcamps and free online training (Google Cybersecurity Certificate, TryHackMe, Hack The Box)
-- Career-mapping tools such as [CyberSeek](https://www.cyberseek.org/) and
-  [O*NET OnLine](https://www.onetonline.org/) to match specific target roles (such as security
+- Career-mapping tools such as [CyberSeek](https://www.cyberseek.org/) [@cyberseek] and
+  [O*NET OnLine](https://www.onetonline.org/) [@onet_online_2024] to match specific target roles (such as security
   analyst, incident responder, or compliance analyst) instead of applying broadly to every
   "cybersecurity" posting
 
@@ -250,8 +256,8 @@ These are the options closest to hand for our classmates, so we list them first.
 ### Through structured and regional Washington programs
 
 - Registered apprenticeships, such as Apprenti in the Seattle area
-- [WorkSource Seattle-King County](https://www.worksourceskc.org/) and Washington's
-  [Career Bridge](https://careerbridge.wa.gov/) for local job placement, paid training programs,
+- [WorkSource Seattle-King County](https://www.worksourceskc.org/) [@worksourceskc_2023] and Washington's
+  [Career Bridge](https://careerbridge.wa.gov/) [@career_bridge_wa] for local job placement, paid training programs,
   and apprenticeship grants (note: tools like Career Bridge and O*NET OnLine do not list
   cybersecurity as its own career category, so students and workforce counselors must search under
   general "IT," "Computer Science," or "Information Security Analysts")
@@ -398,6 +404,8 @@ educators, and students:
    [@isc2_hiring_trends_2025]. Job postings should be updated to reflect the skill level employers
    actually accept, and automated resume filters should look for hands-on lab work, basic
    scripting, and entry certifications instead of auto-rejecting anyone without a prior IT title.
+   Unchecked automated screening also carries legal risk, as shown by a May 2025 federal
+   collective-action ruling against Workday over alleged AI hiring bias [@holland_knight_2025].
    _(Requirements, Screening)_
 3. **Train students to work alongside AI tools and combine pathways:** Programs and employers
    should teach new analysts how to check and supervise AI-driven alert tools (such as in PISCES
