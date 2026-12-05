@@ -777,22 +777,11 @@ main.wide { max-width: 72rem; }
 .bars:hover ~ .bars-foot { opacity: 0; }
 @media (hover: none) { .bars-hint { display: none; } }
 
-/* Still in progress */
-.prose .metro .metro-status {
-  margin-top: 1.9rem;
-  padding: 0.75rem 1rem;
-  border-left: 4px solid var(--tile-amber);
-  background: var(--surface);
-  font-size: 0.9rem;
-}
-.status-dot {
-  display: inline-block;
-  width: 0.55rem; height: 0.55rem;
-  margin-right: 0.55rem;
-  background: var(--tile-amber);
-  animation: pulse 1.6s ease-in-out infinite;
-}
-@keyframes pulse { 50% { opacity: 0.25; } }
+/* Call to action under the TL;DR: one full-width link tile to the paper. */
+.metro-cta .tile-body { padding: 1rem 1.15rem; font-size: 1.05rem; }
+.metro-cta .tile-row .tile-glyph { color: inherit; }
+.metro-cta .cta-text { flex: 1; }
+.metro-cta .tile-go { font-size: 1.6rem; }
 
 /* Project section tiles: whole tile is a link (<a class="tile tile-link live">). */
 .prose .metro-nav { margin-top: 1rem; }
@@ -832,7 +821,3 @@ main.wide { max-width: 72rem; }
 .js-anim .metro-group:not(.is-in) .bar-fill,
 .js-anim .metro-group:not(.is-in) .meter-fill { width: 0; }
 .js-anim .is-in .metro-title, .js-anim .is-in .tile { opacity: 1; transform: none; }
-
-@media (prefers-reduced-motion: reduce) {
-  .status-dot { animation: none; }
-}

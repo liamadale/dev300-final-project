@@ -182,10 +182,16 @@ Beginners take time and money to train before they pay off [@isc2_employers_act_
 </div>
 </div>
 </section>
-<p class="metro-status"><span class="status-dot" aria-hidden="true"></span><strong>Final version:</strong> paper, interviews, slides, and recorded presentation are complete.</p>
+<section class="metro-group metro-cta">
+<a class="tile tile-green tile-link" href="/dev300-final-project/paper/">
+<span class="tile-body tile-row">
+<span class="tile-glyph" aria-hidden="true">¶</span>
+<span class="cta-text"><strong>Read the full paper</strong> for the analysis and evidence.</span>
+<span class="tile-go" aria-hidden="true">→</span>
+</span>
+</a>
+</section>
 </div>
-
-[Read the full paper](/paper/) for the analysis and evidence.
 
 ## Project sections
 
