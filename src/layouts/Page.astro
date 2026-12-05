@@ -3,7 +3,9 @@
 // Frontmatter fields: title (required), subtitle, kicker, authors, date,
 // and for an APA-style title page: institution, course, instructor.
 // Set `toc: true` to show a side navigation built from the page's ## and ### headings.
+// Set `asciiHero: true` to show the ASCII IBM PC as the lead image under the title.
 import Base from './Base.astro';
+import AsciiHero from '../components/AsciiHero.astro';
 import {
   faBook, faBriefcase, faClipboardQuestion, faCodeBranch, faEye, faFlagCheckered, faFlask,
   faLightbulb, faListCheck, faMagnifyingGlass, faPenNib, faScaleBalanced, faTriangleExclamation,
@@ -33,7 +35,7 @@ const tocIcons: [string, IconDefinition][] = [
 const iconFor = (slug: string) => tocIcons.find(([prefix]) => slug.startsWith(prefix))?.[1];
 
 const { frontmatter, headings = [] } = Astro.props;
-const { title, subtitle, kicker, authors, date, institution, course, instructor, toc } = frontmatter;
+const { title, subtitle, kicker, authors, date, institution, course, instructor, toc, asciiHero } = frontmatter;
 const titlePage = [institution, course, instructor].some(Boolean);
 const tocItems = toc
   ? (headings as { depth: number; slug: string; text: string }[]).filter((h) => h.depth === 2 || h.depth === 3)
@@ -97,6 +99,7 @@ const tocEntries = tocItems.map((h) => {
           </p>
         )}
       </header>
+      {asciiHero && <AsciiHero />}
       <div class="prose">
         <slot />
       </div>
