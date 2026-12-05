@@ -112,7 +112,7 @@ Beginners take time and money to train before they pay off [@isc2_employers_act_
 <li class="bar" style="--v:66%"><span class="bar-label">Apprenticeship</span><span class="bar-track"><span class="bar-fill"></span></span><span class="bar-num" data-count="33">33</span><span class="bar-detail">cost 5 · time 4 · access 2 · track record 3</span></li>
 <li class="bar" style="--v:40%"><span class="bar-label">Gov / public sector</span><span class="bar-track"><span class="bar-fill"></span></span><span class="bar-num" data-count="20">20</span><span class="bar-detail">cost 3 · time 1 · access 1 · track record 3</span></li>
 </ol>
-<p class="bars-foot"><span class="bars-hint">hover a bar for its scores (1–5)</span> · *PISCES's track record score is a placeholder until interview answers are tallied.</p>
+<p class="bars-foot"><span class="bars-hint">hover a bar for its scores (1–5)</span> · *PISCES's track record score is an estimate: there is no national data on it yet.</p>
 </div>
 </div>
 </div>
@@ -169,7 +169,7 @@ Beginners take time and money to train before they pay off [@isc2_employers_act_
 </div>
 </div>
 </section>
-<p class="metro-status"><span class="status-dot" aria-hidden="true"></span><strong>Still in progress:</strong> final PISCES track-record score, team reflections, and recorded presentation are being wrapped up.</p>
+<p class="metro-status"><span class="status-dot" aria-hidden="true"></span><strong>Final version:</strong> paper, interviews, slides, and recorded presentation are complete.</p>
 </div>
 
 [Read the full paper](/paper/) for the analysis and evidence.
