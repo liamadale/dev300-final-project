@@ -553,6 +553,59 @@ main.wide { max-width: 72rem; }
   .metro .tile-body { color: #111 !important; background: #fff !important; outline: 1px solid #ccc; }
 }
 
+/* ---------- Home page lead ---------- */
+/* The opening paragraph: large type behind a green bar, with the key phrases highlighted
+   (the marker sweeps in on load) and the citation moved to a small source line underneath. */
+.prose .lede {
+  position: relative;
+  margin: 0 0 2.75rem;
+  padding: 0.35rem 0 0.35rem 1.4rem;
+  border-left: 3px solid var(--accent);
+}
+.prose .lede-text {
+  font: 300 clamp(1.3rem, 3.2vw, 1.7rem)/1.45 var(--font-sans);
+  letter-spacing: -0.01em;
+  color: var(--text);
+  text-wrap: pretty;
+  margin: 0 0 0.6rem;
+}
+.prose .lede .hl {
+  --hl: var(--accent);
+  border-bottom: 0;
+  color: #fff;
+  font-weight: 500;
+  background: linear-gradient(transparent 58%, color-mix(in srgb, var(--hl) 38%, transparent) 58%)
+    no-repeat 0 0 / 100% 100%;
+  padding: 0 0.05em;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+  animation: hl-sweep 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) 0.35s both;
+}
+.prose .lede .hl-warn { --hl: var(--warn); animation-delay: 0.75s; }
+@keyframes hl-sweep { from { background-size: 0 100%; } to { background-size: 100% 100%; } }
+
+/* Source line: rehype-citation renders the [@key] paragraph inside .lede-cite. */
+.prose .lede-cite p {
+  font: 400 0.78rem/1.5 var(--font-mono);
+  color: var(--muted);
+  margin: 0 0 1.4rem;
+}
+.prose .lede-cite p::before { content: 'source →  '; color: var(--accent); }
+
+.prose .lede-sub {
+  font-size: 1.05rem;
+  color: var(--muted);
+  margin: 0;
+  padding-top: 1.1rem;
+  border-top: 1px dashed var(--border);
+}
+.prose .lede-sub strong { color: var(--accent); font-weight: 600; }
+
+@media (prefers-reduced-motion: reduce) { .lede .hl { animation: none; } }
+@media print {
+  .lede .hl { background: none; color: inherit; font-weight: 600; }
+}
+
 /* ---------- Home page TL;DR tiles (Metro style) ---------- */
 /* Flat, square-cornered tiles in solid colors, grouped under light lowercase titles.
    - .live tiles flip up to a back face on hover or keyboard focus.
@@ -740,6 +793,20 @@ main.wide { max-width: 72rem; }
   animation: pulse 1.6s ease-in-out infinite;
 }
 @keyframes pulse { 50% { opacity: 0.25; } }
+
+/* Project section tiles: whole tile is a link (<a class="tile tile-link live">). */
+.prose .metro-nav { margin-top: 1rem; }
+.prose a.tile-link { color: inherit; text-decoration: none; }
+.tile-link .face-back { line-height: 1.45; }
+.tile-link .tile-label { display: flex; align-items: baseline; justify-content: space-between; font-size: 0.95rem; }
+.tile-go { font: 400 1.2rem/1 var(--font-sans); transition: transform 0.25s ease-out; }
+.tile-link:hover .tile-go, .tile-link:focus-visible .tile-go { transform: translateX(4px); }
+.tile-link kbd {
+  font: 600 0.75rem/1 var(--font-mono);
+  padding: 0.1rem 0.35rem;
+  border: 1px solid currentColor;
+  border-radius: 3px;
+}
 
 /* Small screens: two columns, wide tiles take the full row. */
 @media (max-width: 36rem) {
