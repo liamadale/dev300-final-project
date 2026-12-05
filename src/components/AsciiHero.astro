@@ -1,0 +1,292 @@
+---
+// Lead image for the paper: an IBM PC drawn in green ASCII, like an old terminal.
+// The art comes from src/assets/ascii/ibm-pc.json, made by `npm run ascii`.
+//
+// Without JavaScript it is a plain <pre>. With it, a canvas on top draws the same
+// characters, decodes them top to bottom when the picture scrolls into view, and
+// brightens the area around the pointer. With reduced motion turned on, nothing moves.
+import data from '../assets/ascii/ibm-pc.json';
+
+const { cols, rows, lineHeight, art, glow } = data;
+
+// Server-rendered copy: each run of characters with the same brightness is one span.
+const lines = art.map((line: string, r: number) =>
+  [...line].reduce<{ tone: string; text: string }[]>((runs, ch, c) => {
+    const tone = ch === ' ' ? '0' : glow[r][c];
+    const last = runs.at(-1);
+    if (last && last.tone === tone) last.text += ch;
+    else runs.push({ tone, text: ch });
+    return runs;
+  }, []),
+);
+---
+
+<figure class="ascii-hero" style={`--cols: ${cols}; --lh: ${lineHeight};`}>
+  <div
+    class="ascii-frame"
+    role="img"
+    aria-label="ASCII drawing in green on black of an early IBM personal computer on an office desk: a beige monitor on top of the system unit, with the keyboard in front."
+  >
+    <pre class="ascii-art" aria-hidden="true">{lines.map((runs, r) => (
+      <>{r > 0 && '\n'}{runs.map(({ tone, text }) => <span class={`t${tone}`}>{text}</span>)}</>
+    ))}</pre>
+    <canvas class="ascii-canvas" aria-hidden="true"></canvas>
+  </div>
+  <figcaption>Source photo: Unsplash.</figcaption>
+</figure>
+
+<script>
+  import data from '../assets/ascii/ibm-pc.json';
+
+  const { cols, rows, art, glow } = data;
+  // Same green as --accent in global.css.
+  const color = (a: number) => `rgba(61,220,151,${a.toFixed(3)})`;
+  const NOISE = ".'`,:;-~=+*xo#%@/\\|_";
+  const randomChar = () => NOISE[(Math.random() * NOISE.length) | 0];
+
+  const frame = document.querySelector<HTMLElement>('.ascii-hero .ascii-frame');
+  const canvas = frame?.querySelector<HTMLCanvasElement>('canvas');
+  const ctx = canvas?.getContext('2d');
+
+  if (frame && canvas && ctx) {
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const font = getComputedStyle(frame.querySelector('pre')!).fontFamily;
+    const tones = glow.map((line: string) => [...line].map(Number));
+
+    let cw = 0; // cell width in CSS pixels
+    let ch = 0; // cell height
+
+    // Pointer position in cells, and how strongly the glow shows (eases in and out).
+    let pointer: { c: number; r: number } | null = null;
+    let signal = 0;
+    const RADIUS = 9; // rows; the glow is an ellipse 1.8 times as wide in cells
+
+    // Decode sweep: rows lock in top to bottom. -1 means not started.
+    let decodeStart = -1;
+    const DECODE_MS = 1600;
+
+    let raf = 0;
+    let visible = false;
+    // The finished picture, kept once the decode is over, for frames with no glow.
+    let cache: HTMLCanvasElement | null = null;
+
+    const size = () => {
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const { width, height } = frame.getBoundingClientRect();
+      canvas.width = Math.round(width * dpr);
+      canvas.height = Math.round(height * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      cw = width / cols;
+      ch = height / rows;
+      ctx.font = `${cw / 0.6}px ${font}`;
+      ctx.textBaseline = 'middle';
+      ctx.textAlign = 'center';
+      cache = null;
+    };
+
+    const draw = (now: number) => {
+      const W = cols * cw;
+      const H = rows * ch;
+      ctx.clearRect(0, 0, W, H);
+      const progress = reduced ? 1 : decodeStart < 0 ? 0 : (now - decodeStart) / DECODE_MS;
+      const settled = progress >= 1;
+      if (settled && signal === 0 && cache) {
+        ctx.drawImage(cache, 0, 0, W, H);
+        return;
+      }
+
+      for (let r = 0; r < rows; r++) {
+        // Noise reaches a row first; the real characters follow a quarter of the way behind.
+        if (!settled && progress * 1.25 <= r / rows) continue;
+        const rowDone = settled || progress * 1.25 > r / rows + 0.25;
+        const line = art[r];
+        const cy = (r + 0.5) * ch;
+        for (let c = 0; c < cols; c++) {
+          let tone = tones[r][c] / 9;
+          let glyph = line[c];
+
+          if (pointer && signal > 0) {
+            const dx = (c - pointer.c) / (RADIUS * 1.8);
+            const dy = (r - pointer.r) / RADIUS;
+            const d = dx * dx + dy * dy;
+            if (d < 1) {
+              const boost = (1 - d) * signal;
+              tone = Math.min(1, tone + boost * 0.55 + (glyph !== ' ' ? 0.15 * boost : 0));
+              // Blank cells near the pointer flicker with noise, like a weak signal coming in.
+              if (glyph === ' ' && Math.random() < boost * 0.35) {
+                glyph = randomChar();
+                tone = Math.max(tone, 0.25 * boost);
+              } else if (glyph !== ' ' && Math.random() < boost * 0.04) {
+                glyph = randomChar();
+              }
+            }
+          }
+
+          if (!rowDone) {
+            if (glyph === ' ' && Math.random() > 0.08) continue;
+            glyph = randomChar();
+            tone = 0.35 + Math.random() * 0.4;
+          }
+
+          if (glyph === ' ') continue;
+          ctx.fillStyle = color(0.2 + 0.8 * Math.pow(tone, 0.8));
+          ctx.fillText(glyph, (c + 0.5) * cw, cy, cw);
+        }
+      }
+
+      if (settled && signal === 0) {
+        cache = document.createElement('canvas');
+        cache.width = canvas.width;
+        cache.height = canvas.height;
+        cache.getContext('2d')!.drawImage(canvas, 0, 0);
+        return;
+      }
+
+      // The bright edge of the beam during the decode sweep.
+      if (!settled) {
+        const beamY = Math.min(1, progress * 1.25) * H;
+        const g = ctx.createLinearGradient(0, beamY - ch * 3, 0, beamY + ch);
+        g.addColorStop(0, 'rgba(61,220,151,0)');
+        g.addColorStop(1, 'rgba(61,220,151,0.18)');
+        ctx.fillStyle = g;
+        ctx.fillRect(0, beamY - ch * 3, W, ch * 4);
+      }
+    };
+
+    const loop = (now: number) => {
+      raf = 0;
+      signal += ((pointer ? 1 : 0) - signal) * 0.12;
+      if (!pointer && signal < 0.01) signal = 0;
+      draw(now);
+      // Keep animating only while something is moving.
+      const decoding = decodeStart >= 0 && now - decodeStart < DECODE_MS;
+      if (visible && (decoding || signal > 0)) raf = requestAnimationFrame(loop);
+    };
+
+    const start = () => {
+      if (!raf) raf = requestAnimationFrame(loop);
+    };
+
+    const begin = async () => {
+      // Wait for the page font, or the canvas would draw with a fallback font.
+      try {
+        await document.fonts.load(`16px ${font}`);
+      } catch {
+        /* draw with whatever font is there */
+      }
+      size();
+      frame.classList.add('live');
+      if (reduced) {
+        draw(performance.now());
+        return;
+      }
+      new IntersectionObserver(
+        ([entry]) => {
+          visible = entry.isIntersecting;
+          if (!visible) return;
+          if (decodeStart < 0) decodeStart = performance.now();
+          start();
+        },
+        { threshold: 0.15 },
+      ).observe(frame);
+
+      const track = (e: PointerEvent) => {
+        const box = frame.getBoundingClientRect();
+        pointer = { c: (e.clientX - box.left) / cw, r: (e.clientY - box.top) / ch };
+        start();
+      };
+      const release = () => {
+        pointer = null;
+        start();
+      };
+      frame.addEventListener('pointermove', track);
+      frame.addEventListener('pointerdown', track);
+      frame.addEventListener('pointerleave', release);
+      frame.addEventListener('pointercancel', release);
+      // On a touch screen, let the glow fade after the finger lifts.
+      frame.addEventListener('pointerup', (e) => {
+        if (e.pointerType !== 'mouse') release();
+      });
+    };
+
+    new ResizeObserver(() => {
+      if (!cw) return;
+      size();
+      if (reduced) draw(performance.now());
+      else start();
+    }).observe(frame);
+
+    begin();
+  }
+</script>
+
+<style>
+  .ascii-hero {
+    margin: 0 0 2.5rem;
+  }
+
+  .ascii-frame {
+    position: relative;
+    container-type: inline-size;
+    overflow: hidden;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    background: #04070a;
+    cursor: crosshair;
+    touch-action: pan-y;
+  }
+  /* Scanlines and a dark vignette, like the glass of a CRT. */
+  .ascii-frame::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background:
+      repeating-linear-gradient(to bottom, transparent 0 2px, rgb(0 0 0 / 0.22) 2px 3px),
+      radial-gradient(ellipse at center, transparent 55%, rgb(0 0 0 / 0.55) 100%);
+  }
+
+  .ascii-art {
+    margin: 0;
+    padding: 0;
+    background: none;
+    border: 0;
+    overflow: hidden;
+    /* Sizes the font so exactly --cols characters fill the width (each is 0.6em wide). */
+    font: 400 calc(100cqi / (var(--cols) * 0.6)) / var(--lh) var(--font-mono);
+    letter-spacing: 0;
+    white-space: pre;
+    color: var(--accent);
+    text-shadow: 0 0 0.4em rgb(61 220 151 / 0.35);
+    user-select: none;
+  }
+  /* Brightness levels 0-9 written by the generator. */
+  .ascii-art .t0 { opacity: 0.2; }
+  .ascii-art .t1 { opacity: 0.27; }
+  .ascii-art .t2 { opacity: 0.35; }
+  .ascii-art .t3 { opacity: 0.44; }
+  .ascii-art .t4 { opacity: 0.53; }
+  .ascii-art .t5 { opacity: 0.62; }
+  .ascii-art .t6 { opacity: 0.72; }
+  .ascii-art .t7 { opacity: 0.81; }
+  .ascii-art .t8 { opacity: 0.9; }
+  .ascii-art .t9 { opacity: 1; }
+
+  .ascii-canvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    filter: drop-shadow(0 0 3px rgb(61 220 151 / 0.35));
+  }
+  /* Once the canvas is drawing, the <pre> only holds the space. */
+  .ascii-frame.live .ascii-art {
+    visibility: hidden;
+  }
+
+  .ascii-hero figcaption {
+    margin-top: 0.5rem;
+    font: 400 0.75rem/1.5 var(--font-mono);
+    color: var(--muted);
+  }
+</style>

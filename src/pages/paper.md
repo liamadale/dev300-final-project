@@ -9,6 +9,7 @@ course: DEV300
 instructor: Pete Ophoven
 date: December 7, 2026
 toc: true
+asciiHero: true
 ---
 
 <!--
