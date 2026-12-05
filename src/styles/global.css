@@ -144,6 +144,27 @@ a:hover { color: var(--accent); }
 .site-nav a::before { content: './'; color: var(--border); }
 .site-nav a:hover, .site-nav a[aria-current='page'] { color: var(--accent); }
 .site-nav a[aria-current='page']::before { color: var(--accent); }
+.site-nav ul { align-items: center; }
+
+/* Resources link: keeps the ./ prefix and the green "you are here" state like every other link,
+   but is amber with an outlined "click me!" badge so students notice it. Green stays reserved
+   for the current page. */
+.site-nav a.nav-cta { color: var(--warn); font-weight: 600; }
+.site-nav a.nav-cta:hover, .site-nav a.nav-cta[aria-current='page'] { color: var(--accent); }
+.nav-badge {
+  display: inline-block;
+  margin-left: 0.4rem;
+  padding: 0.12rem 0.3rem;
+  border: 1px solid currentColor;
+  font: 600 0.6rem/1 var(--font-mono);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  vertical-align: 0.12em;
+  animation: nav-badge-pulse 2.4s ease-in-out infinite;
+}
+.site-nav a.nav-cta[aria-current='page'] .nav-badge { display: none; }
+@keyframes nav-badge-pulse { 50% { opacity: 0.45; } }
+@media (prefers-reduced-motion: reduce) { .nav-badge { animation: none; } }
 
 /* ---------- Main content ---------- */
 main {
@@ -553,6 +574,59 @@ main.wide { max-width: 72rem; }
   .metro .tile-body { color: #111 !important; background: #fff !important; outline: 1px solid #ccc; }
 }
 
+/* ---------- Home page lead ---------- */
+/* The opening paragraph: large type behind a green bar, with the key phrases highlighted
+   (the marker sweeps in on load) and the citation moved to a small source line underneath. */
+.prose .lede {
+  position: relative;
+  margin: 0 0 2.75rem;
+  padding: 0.35rem 0 0.35rem 1.4rem;
+  border-left: 3px solid var(--accent);
+}
+.prose .lede-text {
+  font: 300 clamp(1.3rem, 3.2vw, 1.7rem)/1.45 var(--font-sans);
+  letter-spacing: -0.01em;
+  color: var(--text);
+  text-wrap: pretty;
+  margin: 0 0 0.6rem;
+}
+.prose .lede .hl {
+  --hl: var(--accent);
+  border-bottom: 0;
+  color: #fff;
+  font-weight: 500;
+  background: linear-gradient(transparent 58%, color-mix(in srgb, var(--hl) 38%, transparent) 58%)
+    no-repeat 0 0 / 100% 100%;
+  padding: 0 0.05em;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+  animation: hl-sweep 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) 0.35s both;
+}
+.prose .lede .hl-warn { --hl: var(--warn); animation-delay: 0.75s; }
+@keyframes hl-sweep { from { background-size: 0 100%; } to { background-size: 100% 100%; } }
+
+/* Source line: rehype-citation renders the [@key] paragraph inside .lede-cite. */
+.prose .lede-cite p {
+  font: 400 0.78rem/1.5 var(--font-mono);
+  color: var(--muted);
+  margin: 0 0 1.4rem;
+}
+.prose .lede-cite p::before { content: 'source →  '; color: var(--accent); }
+
+.prose .lede-sub {
+  font-size: 1.05rem;
+  color: var(--muted);
+  margin: 0;
+  padding-top: 1.1rem;
+  border-top: 1px dashed var(--border);
+}
+.prose .lede-sub strong { color: var(--accent); font-weight: 600; }
+
+@media (prefers-reduced-motion: reduce) { .lede .hl { animation: none; } }
+@media print {
+  .lede .hl { background: none; color: inherit; font-weight: 600; }
+}
+
 /* ---------- Home page TL;DR tiles (Metro style) ---------- */
 /* Flat, square-cornered tiles in solid colors, grouped under light lowercase titles.
    - .live tiles flip up to a back face on hover or keyboard focus.
@@ -724,22 +798,81 @@ main.wide { max-width: 72rem; }
 .bars:hover ~ .bars-foot { opacity: 0; }
 @media (hover: none) { .bars-hint { display: none; } }
 
-/* Still in progress */
-.prose .metro .metro-status {
-  margin-top: 1.9rem;
-  padding: 0.75rem 1rem;
-  border-left: 4px solid var(--tile-amber);
-  background: var(--surface);
-  font-size: 0.9rem;
+/* Call to action under the TL;DR: one full-width link tile to the paper. */
+.metro-cta .tile-body { padding: 1rem 1.15rem; font-size: 1.05rem; }
+.metro-cta .tile-row .tile-glyph { color: inherit; }
+.metro-cta .cta-text { flex: 1; }
+.metro-cta .tile-go { font-size: 1.6rem; }
+
+/* Resources spotlight: the first thing on the home page, a full-width green link tile with a
+   "start here" badge and a slow pulsing ring around it. */
+.metro-spotlight { margin-top: 1.5rem; }
+.tile-spotlight .tile-body {
+  padding: 1.15rem 1.25rem;
+  font-size: 1.05rem;
+  animation: spotlight-pulse 2.6s ease-out infinite;
 }
-.status-dot {
-  display: inline-block;
-  width: 0.55rem; height: 0.55rem;
-  margin-right: 0.55rem;
-  background: var(--tile-amber);
-  animation: pulse 1.6s ease-in-out infinite;
+.tile-spotlight .tile-glyph { font-size: 2.8rem; color: inherit; }
+.tile-spotlight .cta-text { flex: 1; display: grid; gap: 0.2rem; }
+.tile-spotlight .cta-head { font: 600 1.35rem/1.2 var(--font-sans); letter-spacing: -0.01em; }
+.tile-spotlight .tile-go { font-size: 1.8rem; }
+.spotlight-badge {
+  justify-self: start;
+  font: 600 0.68rem/1 var(--font-mono);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  padding: 0.25rem 0.4rem;
+  background: var(--tile-ink);
+  color: var(--tile-green);
 }
-@keyframes pulse { 50% { opacity: 0.25; } }
+@keyframes spotlight-pulse {
+  0% { box-shadow: 0 0 0 0 #3ddc9780; }
+  70%, 100% { box-shadow: 0 0 0 0.75rem #3ddc9700; }
+}
+@media (prefers-reduced-motion: reduce) { .tile-spotlight .tile-body { animation: none; } }
+
+/* Resources page tiles: each resource is a tile with its icon on top and its name and description
+   always visible (no flip), so the page reads without hovering. */
+.prose .metro.res { margin: 1rem 0 0; }
+.res-tile .tile-body { display: flex; flex-direction: column; gap: 0.3rem; }
+.res-tile .tile-body.tile-row { flex-direction: row; }
+.res-tile .tile-glyph { font-size: 2rem; margin-bottom: auto; padding-bottom: 0.6rem; }
+.res-tile.tile-slate .tile-glyph { color: var(--tile-green); }
+.res-tile .tile-glyph.res-star { color: var(--tile-amber); margin: 0; padding: 0; }
+.res-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 0.75rem; margin-bottom: auto; }
+.res-top .tile-glyph { margin: 0; }
+.res-name {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem;
+  font: 600 1rem/1.25 var(--font-sans);
+}
+.res-desc { font-size: 0.86rem; line-height: 1.45; opacity: 0.88; }
+.res-text { flex: 1; display: grid; gap: 0.2rem; }
+.res-when {
+  font: 600 0.68rem/1 var(--font-mono);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  padding: 0.3rem 0.45rem;
+  background: var(--tile-ink);
+  color: var(--tile-bg);
+  white-space: nowrap;
+}
+
+/* Project section tiles: whole tile is a link (<a class="tile tile-link live">). */
+.prose .metro-nav { margin-top: 1rem; }
+.prose a.tile-link { color: inherit; text-decoration: none; }
+.tile-link .face-back { line-height: 1.45; }
+.tile-link .tile-label { display: flex; align-items: baseline; justify-content: space-between; font-size: 0.95rem; }
+.tile-go { font: 400 1.2rem/1 var(--font-sans); transition: transform 0.25s ease-out; }
+.tile-link:hover .tile-go, .tile-link:focus-visible .tile-go { transform: translateX(4px); }
+.tile-link kbd {
+  font: 600 0.75rem/1 var(--font-mono);
+  padding: 0.1rem 0.35rem;
+  border: 1px solid currentColor;
+  border-radius: 3px;
+}
 
 /* Small screens: two columns, wide tiles take the full row. */
 @media (max-width: 36rem) {
@@ -765,7 +898,3 @@ main.wide { max-width: 72rem; }
 .js-anim .metro-group:not(.is-in) .bar-fill,
 .js-anim .metro-group:not(.is-in) .meter-fill { width: 0; }
 .js-anim .is-in .metro-title, .js-anim .is-in .tile { opacity: 1; transform: none; }
-
-@media (prefers-reduced-motion: reduce) {
-  .status-dot { animation: none; }
-}
