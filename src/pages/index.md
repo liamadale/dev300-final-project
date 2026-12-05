@@ -25,6 +25,26 @@ job</mark> is extremely difficult.</p>
 entry-level candidates, and <strong>where the real openings are</strong>.</p>
 </div>
 
+<!--
+  Resources spotlight: the first tile students see, sending them to the Resources page.
+  Styles: "Resources spotlight" in src/styles/global.css.
+-->
+<div class="metro metro-spotlight" data-animate>
+<section class="metro-group metro-cta">
+<a class="tile tile-green tile-link tile-spotlight" href="/dev300-final-project/resources/">
+<span class="tile-body tile-row">
+<span class="tile-glyph" aria-hidden="true">➜</span>
+<span class="cta-text">
+<span class="spotlight-badge">students: click me!</span>
+<span class="cta-head">Looking for your first cybersecurity job?</span>
+<span>Our resources page lists the programs, certifications, competitions, and local groups that help most.</span>
+</span>
+<span class="tile-go" aria-hidden="true">→</span>
+</span>
+</a>
+</section>
+</div>
+
 ## TL;DR
 
 <!--
@@ -228,10 +248,16 @@ Beginners take time and money to train before they pay off [@isc2_employers_act_
 <span class="face face-back">The recorded section of our presentation.</span>
 </span>
 </a>
-<a class="tile tile-wide tile-slate tile-link live" href="/dev300-final-project/sources/">
+<a class="tile tile-slate tile-link live" href="/dev300-final-project/sources/">
 <span class="tile-body">
 <span class="face"><span class="tile-glyph" aria-hidden="true">❝</span><span class="tile-label">sources<span class="tile-go" aria-hidden="true">→</span></span></span>
 <span class="face face-back">Every source we cite, in APA format.</span>
+</span>
+</a>
+<a class="tile tile-violet tile-link live" href="/dev300-final-project/resources/">
+<span class="tile-body">
+<span class="face"><span class="tile-glyph" aria-hidden="true">➜</span><span class="tile-label">resources<span class="tile-go" aria-hidden="true">→</span></span></span>
+<span class="face face-back">Programs, certifications, and local groups for students.</span>
 </span>
 </a>
 </nav>

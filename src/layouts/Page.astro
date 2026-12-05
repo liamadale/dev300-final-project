@@ -11,6 +11,7 @@ import {
   faBook, faBriefcase, faCodeBranch, faEye, faFlagCheckered, faFlask,
   faLightbulb, faListCheck, faMagnifyingGlass, faPenNib, faScaleBalanced, faTriangleExclamation,
   faUserGraduate, faUsers,
+  faRocket, faSchool, faHeadset, faCertificate, faTerminal, faHandshake, faScrewdriverWrench, faCrosshairs,
   type IconDefinition,
 } from '@fortawesome/free-solid-svg-icons';
 
@@ -31,6 +32,15 @@ const tocIcons: [string, IconDefinition][] = [
   ['interviews-with-post-college', faUserGraduate],
   ['interviews-with-employers', faBriefcase],
   ['how-we-used', faListCheck],
+  // Resources page
+  ['start-here', faRocket],
+  ['on-campus', faSchool],
+  ['get-your-first', faHeadset],
+  ['certifications', faCertificate],
+  ['build-hands-on', faTerminal],
+  ['meet-people', faHandshake],
+  ['apprenticeships', faScrewdriverWrench],
+  ['pick-a-target', faCrosshairs],
 ];
 const iconFor = (slug: string) => tocIcons.find(([prefix]) => slug.startsWith(prefix))?.[1];
 
