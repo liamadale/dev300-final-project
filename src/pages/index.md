@@ -7,10 +7,23 @@ authors: [Liam Dale, Michelle Stonecastle]
 date: Fall 2026
 ---
 
-Cybersecurity is regularly described as a field with a massive worker shortage, yet students and
-recent graduates report that landing a first job is extremely difficult [@isc2_workforce_2024].
-This project looks at why the traditional application pipeline is failing entry-level candidates,
-and where the real openings are.
+<!--
+  Lead paragraph. Styles: "Home page lead" in src/styles/global.css.
+  The citation sits in its own Markdown paragraph inside .lede-cite (blank lines around it)
+  so rehype-citation still picks it up.
+-->
+<div class="lede">
+<p class="lede-text">Cybersecurity is regularly described as a field with a <mark class="hl">massive worker
+shortage</mark>, yet students and recent graduates report that landing a <mark class="hl hl-warn">first
+job</mark> is extremely difficult.</p>
+<div class="lede-cite">
+
+[@isc2_workforce_2024]
+
+</div>
+<p class="lede-sub">This project looks at why the traditional application pipeline is failing
+entry-level candidates, and <strong>where the real openings are</strong>.</p>
+</div>
 
 ## TL;DR
 
@@ -176,11 +189,45 @@ Beginners take time and money to train before they pay off [@isc2_employers_act_
 
 ## Project sections
 
-| Section | What's there |
-|---|---|
-| [Paper](/paper/) | The written research: root-cause analysis, pathway brainstorm, decision matrix and bias check. |
-| [Interviews](/interviews/) | Redacted notes from our interviews with graduates and employers. |
-| [Questionnaires](/questionnaires/) | Appendix C: full exploratory interview question bank and outreach prompts. |
-| [Slides](/slides/) | The presentation deck. Press **F** for fullscreen, **S** for speaker notes. |
-| [Video](/video/) | The recorded section. |
-| [Sources](/sources/) | Every source we cite. |
+<!--
+  Project-section tiles: same Metro styles as the TL;DR above, plus .tile-link
+  ("Project section tiles" in src/styles/global.css). Each tile is a link (raw HTML skips the
+  base-path rewrite, so hrefs include /dev300-final-project). The back face
+  slides up on hover/focus with the description.
+-->
+<div class="metro metro-nav" data-animate>
+<section class="metro-group">
+<nav class="tiles" aria-label="Project sections">
+<a class="tile tile-wide tile-green tile-link live" href="/dev300-final-project/paper/">
+<span class="tile-body">
+<span class="face"><span class="tile-glyph" aria-hidden="true">¶</span><span class="tile-label">paper<span class="tile-go" aria-hidden="true">→</span></span></span>
+<span class="face face-back">The written research: root-cause analysis, pathway brainstorm, decision matrix and bias check.</span>
+</span>
+</a>
+<a class="tile tile-wide tile-amber tile-link live" href="/dev300-final-project/interviews/">
+<span class="tile-body">
+<span class="face"><span class="tile-glyph" aria-hidden="true">☏</span><span class="tile-label">interviews<span class="tile-go" aria-hidden="true">→</span></span></span>
+<span class="face face-back">Redacted notes from our interviews with graduates and employers.</span>
+</span>
+</a>
+<a class="tile tile-cyan tile-link live" href="/dev300-final-project/slides/">
+<span class="tile-body">
+<span class="face"><span class="tile-glyph" aria-hidden="true">▣</span><span class="tile-label">slides<span class="tile-go" aria-hidden="true">→</span></span></span>
+<span class="face face-back">The presentation deck. Press <kbd>F</kbd> for fullscreen, <kbd>S</kbd> for speaker notes.</span>
+</span>
+</a>
+<a class="tile tile-coral tile-link live" href="/dev300-final-project/video/">
+<span class="tile-body">
+<span class="face"><span class="tile-glyph" aria-hidden="true">▶</span><span class="tile-label">video<span class="tile-go" aria-hidden="true">→</span></span></span>
+<span class="face face-back">The recorded section of our presentation.</span>
+</span>
+</a>
+<a class="tile tile-wide tile-slate tile-link live" href="/dev300-final-project/sources/">
+<span class="tile-body">
+<span class="face"><span class="tile-glyph" aria-hidden="true">❝</span><span class="tile-label">sources<span class="tile-go" aria-hidden="true">→</span></span></span>
+<span class="face face-back">Every source we cite, in APA format.</span>
+</span>
+</a>
+</nav>
+</section>
+</div>

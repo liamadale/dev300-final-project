@@ -107,8 +107,9 @@ const current = Astro.url.pathname.replace(/\/?$/, '/');
       //   visitor's system asks for reduced motion (e.g. Windows "Animation effects" off).
       // - Hover: tiles tilt toward the pointer, and hovering a tile replays its count-up and
       //   bar fills. These only run when the visitor asks for them, so they always work.
-      const metro = document.querySelector<HTMLElement>('[data-animate]');
-      if (metro) {
+      // Every [data-animate] block on the page (the TL;DR and the project-section tiles).
+      const metros = [...document.querySelectorAll<HTMLElement>('[data-animate]')];
+      if (metros.length) {
         const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
         const running = new WeakSet<HTMLElement>();
 
@@ -137,8 +138,8 @@ const current = Astro.url.pathname.replace(/\/?$/, '/');
           tile.querySelectorAll<HTMLElement>('[data-count]').forEach(countUp);
         };
 
-        const tiles = [...metro.querySelectorAll<HTMLElement>('.tile')];
-        metro.querySelectorAll('.tiles').forEach((group) => {
+        const tiles = metros.flatMap((m) => [...m.querySelectorAll<HTMLElement>('.tile')]);
+        metros.flatMap((m) => [...m.querySelectorAll('.tiles')]).forEach((group) => {
           group.querySelectorAll<HTMLElement>(':scope > .tile').forEach((tile, i) => tile.style.setProperty('--i', String(i)));
         });
 
@@ -176,7 +177,7 @@ const current = Astro.url.pathname.replace(/\/?$/, '/');
             },
             { threshold: 0.2 },
           );
-          metro.querySelectorAll('.metro-group').forEach((group) => observer.observe(group));
+          metros.forEach((m) => m.querySelectorAll('.metro-group').forEach((group) => observer.observe(group)));
         }
       }
     </script>
