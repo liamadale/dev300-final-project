@@ -183,6 +183,3 @@ actually told us. Second, they served as a check on the "track record" scores in
 scores, since neither graduate had yet landed a dedicated security role, but both named
 competitions and networking as what helped most. That supports the paper's advice to combine
 pathways rather than rely on any one of them.
-
-For the full exploratory question bank we prepared across graduates, employers, and working
-professionals, see [Appendix C: Interview Questionnaires](/questionnaires/).
