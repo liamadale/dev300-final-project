@@ -6,6 +6,7 @@
 // Set `asciiHero: true` to show the ASCII IBM PC as the lead image under the title.
 import Base from './Base.astro';
 import AsciiHero from '../components/AsciiHero.astro';
+import AiDisclosure from '../components/AiDisclosure.astro';
 import {
   faBook, faBriefcase, faCodeBranch, faEye, faFlagCheckered, faFlask,
   faLightbulb, faListCheck, faMagnifyingGlass, faPenNib, faScaleBalanced, faTriangleExclamation,
@@ -99,6 +100,7 @@ const tocEntries = tocItems.map((h) => {
         )}
       </header>
       {asciiHero && <AsciiHero />}
+      <AiDisclosure />
       <div class="prose">
         <slot />
       </div>
