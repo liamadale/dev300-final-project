@@ -178,9 +178,11 @@ working tech practitioners.
 
 The answers did two jobs in our analysis. First, they let us check whether the survey findings,
 such as entry-level postings that ask for years of experience, matched what graduates and employers
-actually told us. Second, they fed into the "track record" criterion in the decision matrix in the
-[paper](/paper/), alongside the national survey data: a pathway scored higher when more of the
-graduates we interviewed said it helped them get hired.
+actually told us. Second, they served as a check on the "track record" scores in the decision matrix in the
+[paper](/paper/), which come mainly from national survey data. The interviews did not change any
+scores, since neither graduate had yet landed a dedicated security role, but both named
+competitions and networking as what helped most. That supports the paper's advice to combine
+pathways rather than rely on any one of them.
 
 For the full exploratory question bank we prepared across graduates, employers, and working
 professionals, see [Appendix C: Interview Questionnaires](/questionnaires/).

@@ -4,7 +4,10 @@ title: The Entry-Level Cybersecurity Paradox
 subtitle: Written section
 kicker: Paper
 authors: [Liam Dale, Michelle Stonecastle]
-date: Fall 2026
+institution: Bellevue College
+course: DEV300
+instructor: Pete Ophoven
+date: December 7, 2026
 toc: true
 ---
 
@@ -113,7 +116,7 @@ combined interviews with graduates of the Bellevue College cybersecurity program
 same five questions about their starting point, career path, what helped them get hired, and how
 well the program prepared them) with five informal conversations with employers, managers, and
 public-sector insiders. Their answers let us check the survey findings against real experience and
-fed into the "track record" criterion in the decision matrix. Who we talked to, the full question
+the "track record" scores in the decision matrix. Who we talked to, the full question
 list, and how we used the answers are on the [Interviews](/interviews/) page.
 
 ## Root-cause analysis
@@ -175,9 +178,10 @@ interview findings._
    openings" but the difference between the staff organizations say they need and the staff
    available [@isc2_employers_act_2024]. It hides that the real scarcity is experience: U.S. jobs
    asking for 2+ years of experience had only 77% of the workers they needed [@lightcast_q2_2024].
-   Poor job indexing makes this worse: state tools like O*NET OnLine and Career Bridge still lump
-   security roles under generic "IT" or "Computer Science" labels instead of listing cybersecurity
-   as its own career field, so HR teams and employers often misclassify what they actually need.
+   Career tools add to the confusion: O*NET OnLine [@onet_online_2024] and Washington's Career
+   Bridge [@career_bridge_wa] file security jobs inside the broader information technology field
+   rather than treating cybersecurity as its own career field, which makes it harder for students
+   and counselors to see which specific roles actually hire beginners.
    _(Demand data, Requirements)_
 
 ## Divergent thinking: pathways into the field
@@ -258,9 +262,9 @@ These are the options closest to hand for our classmates, so we list them first.
 - Registered apprenticeships, such as Apprenti in the Seattle area
 - [WorkSource Seattle-King County](https://www.worksourceskc.org/) [@worksourceskc_2023] and Washington's
   [Career Bridge](https://careerbridge.wa.gov/) [@career_bridge_wa] for local job placement, paid training programs,
-  and apprenticeship grants (note: tools like Career Bridge and O*NET OnLine do not list
-  cybersecurity as its own career category, so students and workforce counselors must search under
-  general "IT," "Computer Science," or "Information Security Analysts")
+  and apprenticeship grants (note: Career Bridge and O*NET OnLine do not treat
+  cybersecurity as its own career category, so students and workforce counselors should search for
+  specific job titles such as "Information Security Analysts")
 - Internships and co-ops
 - Government and public-sector jobs (city, county, state, federal)
 - Defense contractors that require Security+ for Department of Defense (DoD) roles
@@ -316,9 +320,11 @@ or experience can start it today. _Track record_ comes mainly from ISC2's 2025 w
 which 56% of professionals entered security through IT experience while only 6% entered through
 certifications and 3% through internships or apprenticeships [@isc2_workforce_2025], and from
 hiring-manager data on where employers source entry-level staff [@isc2_hiring_trends_2025].
-PISCES has no national data, so its track record score of 3 is a placeholder until we hear from
-the graduates who took part in it. _[Adjust track record scores once interview answers are
-tallied.]_
+PISCES has no national data, and neither graduate we interviewed had taken part in it, so its
+track record score of 3 is a cautious middle estimate rather than a measured result. Our interviews
+did not change any scores: neither graduate had yet landed a dedicated security role, but both
+named competitions and networking as what helped most, which supports keeping those pathways in a
+combined plan.
 
 ### Results
 
@@ -327,11 +333,11 @@ beginners, and they are the most common way professionals entered the field. Bel
 PISCES program came second (40). It costs nothing, every cybersecurity major can join it while
 still in school, and it gives real SOC experience within months. It lost a point on cost only
 because it is unpaid, and its track record score is our most uncertain one. Certifications,
-networking, internships, and internal transfers form a close second group (37–38). Apprenticeships
-scored well on cost and track record but lost points because slots are scarce. Government programs
+networking, internships, and internal transfers form a close middle group (37–38). Apprenticeships
+scored well on cost and time but lost points because slots are scarce. Government programs
 ranked last, because recent changes have made them slow and hard for community college students to
-get into. Because the second group is so close, the matrix does not point to one winner. Instead, it
-supports combining pathways: an IT job, plus one certification such as Security+, plus networking
+get into. Because the middle group is so close, the matrix does not point to one pathway that is
+enough on its own. Instead, it supports combining pathways: an IT job, plus one certification such as Security+, plus networking
 and hands-on practice. For Bellevue College students, PISCES is the easiest place to get that
 hands-on practice.
 
@@ -355,8 +361,8 @@ when plenty of other applicants did the same steps and still got screened out.
 Several Module 02 biases also affect our evidence and scoring:
 
 - **Selection and convenience bias:** Our interviews came from personal networks, local Washington
-  contacts, and Bellevue College circles rather than a random national sample. Small-business
-  owners who quit public job boards or municipal staff pulling 60-hour weeks reflect real local
+  contacts, and Bellevue College circles rather than a random national sample. A small business
+  that quit public job boards or municipal staff pulling 60-hour weeks reflect real local
   pressures, yet they do not speak for every employer.
 - **Confirmation bias:** As cybersecurity students watching our own classmates struggle to get
   hired, it is easy to focus on data that blames employers and ignore real employer constraints. To
@@ -393,8 +399,8 @@ educators, and students:
    longstanding solution to shortages of experienced workers. IT and cybersecurity jobs are usually
    seen as traditional tech roles, even though they have more in common with the trades. Paid
    apprenticeships backed by colleges, employers, and state or federal grants can lower the cost of
-   hiring beginners and set aside protected mentoring hours so overloaded senior staff (47%
-   reporting heavy workloads) can train new hires without falling behind. For example, in 2022 the
+   hiring beginners and set aside protected mentoring hours so overloaded senior staff (47% of whom report feeling overwhelmed
+   [@isc2_workforce_2025]) can train new hires without falling behind. For example, in 2022 the
    Federal Cybersecurity Apprenticeship Sprint led to over 7,000 apprentices being hired
    [@whitehouse_apprenticeship_2022]. _(Funding, Requirements, Access)_
 2. **Fix entry-level postings and automated resume filters:** Many cybersecurity positions posted
@@ -408,8 +414,8 @@ educators, and students:
    collective-action ruling against Workday over alleged AI hiring bias [@holland_knight_2025].
    _(Requirements, Screening)_
 3. **Train students to work alongside AI tools and combine pathways:** Programs and employers
-   should teach new analysts how to check and supervise AI-driven alert tools (such as in PISCES
-   SOC labs) rather than treating AI as a simple replacement for junior staff. For students, get an
+   should teach new analysts how to check and supervise AI-driven alert tools (student SOC programs
+   such as PISCES are a natural place for this) rather than treating AI as a simple replacement for junior staff. For students, get an
    IT-related job (help desk, network technician), lean into security-related tasks if available,
    get one well-recognized certification like CompTIA Security+, build hands-on proof (a
    portfolio, competitions, a home lab), and participate in local networking as much as possible
@@ -418,8 +424,8 @@ educators, and students:
 ## Conclusion
 
 The entry-level cybersecurity hiring gap is driven by employer training costs, onboarding risk,
-automated resume filters, and floods of fake online applications. Combining national workforce
-data with seven local interviews confirms that no single credential or cold online application
+automated resume filters, and floods of automated online applications. National workforce data,
+checked against seven local interviews, suggests that no single credential or cold online application
 reliably opens the first door. For Bellevue College students and peers entering the field, the
 most dependable strategy is stacking paid general IT experience, verifiable hands-on practice such
 as the PISCES SOC program or home labs, one respected certification, and local referrals. At the
@@ -438,7 +444,7 @@ see the [Sources](/sources/) page.
 
 | Team Member | Roles | Key Contributions and Deliverables |
 | :--- | :--- | :--- |
-| **Liam Dale** | Web Architecture and Deployment Lead; Quantitative and Decision Matrix Lead; Presentation Deck Lead and Co-Presenter | Built and deployed the Astro site, Reveal.js slides, APA `rehype-citation` pipeline, and GitHub Pages workflow; completed an individual Module 06 Fishbone diagram, 5 Whys causal chain, and primary workforce research (`ISC2`, `ISACA`, `Lightcast`, `White House`); drafted the initial paper outline, Weighted Decision Matrix, and home-page visual summary; interviewed two Bellevue College cybersecurity graduates (`interviews.md`); rewrote `src/slides.md` and added the lightbox and dual-Fishbone layout; _[Add any final PISCES score updates or recording edits]_. |
+| **Liam Dale** | Web Architecture and Deployment Lead; Quantitative and Decision Matrix Lead; Presentation Deck Lead and Co-Presenter | Built and deployed the project website, presentation slides, automatic APA citation system, and publishing workflow; completed an individual Module 06 Fishbone diagram, 5 Whys causal chain, and primary workforce research (ISC2, ISACA, Lightcast, White House); drafted the initial paper outline, Weighted Decision Matrix, and home-page visual summary; interviewed two Bellevue College cybersecurity graduates; rewrote the slide deck and added the image lightbox and side-by-side Fishbone layout; finalized the decision matrix scoring and edited the recorded presentation. |
 | **Michelle Stonecastle** | Project Planning and Research Strategy Lead; Field Research and Qualitative Lead; Root-Cause Synthesis and Quality Assurance Lead; Co-Presenter | Built the 20-step upfront action plan, Part 1 project plan, and 3-layer project scope; completed an individual Module 06 Fishbone diagram, 5 Whys causal chain, and primary workforce research (`ISC2 2025`, `SANS 2026`, `CyberSeek`, `BLS`); compiled the 40+ source `docs/SOURCE_VAULT.md` (APA 7 and Chicago 18th Edition) and verified citations; built the combined team Fishbone diagram (`fishbone-diagram-combined.png`) and expanded Divergent Thinking pathways; authored the Master Interview Question Guide (`Appendix C`) and conducted five Fall 2026 employer and insider interviews plus peer observations (`interviews.md`); drafted the Bias Check (including self-reporting bias) and Findings summary, and co-delivers the presentation; designed reusable prompt workflows, structured Markdown checklists, and compliance and rubric audit gates to prevent drift and verify drafts, citations, and deliverables across the project. |
 
 ## Appendix B: Individual Reflections
@@ -449,7 +455,7 @@ When I started my Bachelor of Applied Science (BAS) in Cybersecurity, school and
 
 ### Liam Dale
 
-I think this project went well, I feel that I may have rushed a bit of it. Especially considering our differences in the problem statement that had to get addressed. I find that I learned some more skills when it comes to properly communicating and pushing this project out of the door. I could have done a better job at providing more time and space to let our ideas get thoroughly tested, but overall I feel that we provided a useful paper and recording for students who are still attending Bellevue College, which was the ultimate goal.
+I think this project went well, though I feel that I may have rushed parts of it, especially given the differences in our problem statements that we had to resolve. I learned more about communicating clearly with a teammate and pushing a project out the door. I could have done a better job at providing more time and space to let our ideas get thoroughly tested, but overall I feel that we provided a useful paper and recording for students who are still attending Bellevue College, which was the ultimate goal.
 
 ## Appendix C: Interview Questionnaires
 
