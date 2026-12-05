@@ -1,6 +1,7 @@
 ---
 // Layout for the Markdown pages in src/pages/.
-// Frontmatter fields: title (required), subtitle, kicker, authors, date.
+// Frontmatter fields: title (required), subtitle, kicker, authors, date,
+// and for an APA-style title page: institution, course, instructor.
 // Set `toc: true` to show a side navigation built from the page's ## and ### headings.
 import Base from './Base.astro';
 import {
@@ -27,7 +28,8 @@ const tocIcons: [string, IconDefinition][] = [
 const iconFor = (slug: string) => tocIcons.find(([prefix]) => slug.startsWith(prefix))?.[1];
 
 const { frontmatter, headings = [] } = Astro.props;
-const { title, subtitle, kicker, authors, date, toc } = frontmatter;
+const { title, subtitle, kicker, authors, date, institution, course, instructor, toc } = frontmatter;
+const titlePage = [institution, course, instructor].some(Boolean);
 const tocItems = toc
   ? (headings as { depth: number; slug: string; text: string }[]).filter((h) => h.depth === 2 || h.depth === 3)
   : [];
@@ -74,7 +76,15 @@ const tocEntries = tocItems.map((h) => {
         {kicker && <p class="kicker">{kicker}</p>}
         <h1>{title}</h1>
         {subtitle && <p class="subtitle">{subtitle}</p>}
-        {(authors || date) && (
+        {titlePage ? (
+          <dl class="meta title-page">
+            {authors && (<><dt>Authors</dt><dd>{authors.join(' & ')}</dd></>)}
+            {institution && (<><dt>Institution</dt><dd>{institution}</dd></>)}
+            {course && (<><dt>Course</dt><dd>{course}</dd></>)}
+            {instructor && (<><dt>Instructor</dt><dd>{instructor}</dd></>)}
+            {date && (<><dt>Date</dt><dd>{date}</dd></>)}
+          </dl>
+        ) : (authors || date) && (
           <p class="meta">
             {authors && <span>{authors.join(' & ')}</span>}
             {authors && date && <span> · </span>}

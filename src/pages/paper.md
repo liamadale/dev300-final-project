@@ -4,7 +4,10 @@ title: The Entry-Level Cybersecurity Paradox
 subtitle: Written section
 kicker: Paper
 authors: [Liam Dale, Michelle Stonecastle]
-date: Fall 2026
+institution: Bellevue College
+course: DEV300
+instructor: Pete Ophoven
+date: December 7, 2026
 toc: true
 ---
 
