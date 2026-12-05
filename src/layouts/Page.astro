@@ -5,8 +5,9 @@
 // Set `toc: true` to show a side navigation built from the page's ## and ### headings.
 import Base from './Base.astro';
 import {
-  faBook, faBriefcase, faCodeBranch, faEye, faFlask, faLightbulb, faListCheck,
-  faMagnifyingGlass, faScaleBalanced, faTriangleExclamation, faUserGraduate,
+  faBook, faBriefcase, faClipboardQuestion, faCodeBranch, faEye, faFlagCheckered, faFlask,
+  faLightbulb, faListCheck, faMagnifyingGlass, faPenNib, faScaleBalanced, faTriangleExclamation,
+  faUserGraduate, faUsers,
   type IconDefinition,
 } from '@fortawesome/free-solid-svg-icons';
 
@@ -20,7 +21,11 @@ const tocIcons: [string, IconDefinition][] = [
   ['convergent', faScaleBalanced],
   ['bias', faEye],
   ['findings', faLightbulb],
+  ['conclusion', faFlagCheckered],
   ['references', faBook],
+  ['appendix-a', faUsers],
+  ['appendix-b', faPenNib],
+  ['appendix-c', faClipboardQuestion],
   ['interviews-with-post-college', faUserGraduate],
   ['interviews-with-employers', faBriefcase],
   ['how-we-used', faListCheck],
